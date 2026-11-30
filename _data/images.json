@@ -367,6 +367,302 @@
         }
       ]
     },
+    "/assets/images/projects/settlement-atlas-bench-lake.jpg": {
+      "width": 1200,
+      "height": 960,
+      "sha256": "65ddbe8e2e2ea4c539a8c5df402aa15b86759d42245e168640f1020ee3ed5dc8",
+      "webp": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-bench-lake-480w.webp",
+          "width": 480,
+          "height": 384,
+          "bytes": 31062,
+          "sha256": "0a7716e6dd08544a80d23e907576b631438f5dbd9292bbec3f9c3beef61ef1f6"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-bench-lake-960w.webp",
+          "width": 960,
+          "height": 768,
+          "bytes": 89980,
+          "sha256": "7a39d9eed875875760fb79fbecdf4dd6ef75a500e24f0151ab3bdb70fd0f689c"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-bench-lake-480w.avif",
+          "width": 480,
+          "height": 384,
+          "bytes": 23277,
+          "sha256": "9c73e8fe7e9b0d4e38384cfde60746233a28fae13c0d82fc1bbd5d062b92073e"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-bench-lake-960w.avif",
+          "width": 960,
+          "height": 768,
+          "bytes": 63686,
+          "sha256": "6b931036acfb76360b2017524beaaff1d2e2e321ffe76a597e6147c187348a1b"
+        }
+      ]
+    },
+    "/assets/images/projects/settlement-atlas-bench-landing.jpg": {
+      "width": 1200,
+      "height": 900,
+      "sha256": "c470d39f1dcb4f2d68e96e0d3217e5996d9b7cd5f4a40b5510bcd5fcff437b26",
+      "webp": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-bench-landing-480w.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 23436,
+          "sha256": "da4b682eb788bd9e2ed21408a25fe0cf1ac662607c72229d35fbc2269e73feb4"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-bench-landing-960w.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 62184,
+          "sha256": "3345809f494078def8d3082b4c7451dd642b5a091de732ab271734497fb560e1"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-bench-landing-480w.avif",
+          "width": 480,
+          "height": 360,
+          "bytes": 17136,
+          "sha256": "e3a9fcea550565c136d452fd0e19687753cb70cede24fd07785808233c6f849e"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-bench-landing-960w.avif",
+          "width": 960,
+          "height": 720,
+          "bytes": 42146,
+          "sha256": "444b51fd10c09c5cb25631343bf91aef44c1e5c85d2c39ba253197245f341f5f"
+        }
+      ]
+    },
+    "/assets/images/projects/settlement-atlas-bench-walled-after.jpg": {
+      "width": 1200,
+      "height": 1000,
+      "sha256": "b4709089d459f34c7c979d314b0d79dda74fe12cfe3eb3de664aa2a6a5f9eb98",
+      "webp": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-bench-walled-after-480w.webp",
+          "width": 480,
+          "height": 400,
+          "bytes": 34240,
+          "sha256": "208bf55c0179aaf0db46ee7bff5c423328db2288232aa446a85d57f2778d4db8"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-bench-walled-after-960w.webp",
+          "width": 960,
+          "height": 800,
+          "bytes": 100192,
+          "sha256": "b4942e7d35c0ae72b62f1003a25c2f5c47ab7637a1eaab69e5059012ae2de91a"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-bench-walled-after-480w.avif",
+          "width": 480,
+          "height": 400,
+          "bytes": 22734,
+          "sha256": "13bd850ed7fd3cf6a1a5d07a506b3344b7dd2d710d3720ed397201c76c2a93da"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-bench-walled-after-960w.avif",
+          "width": 960,
+          "height": 800,
+          "bytes": 66674,
+          "sha256": "70d194c699abefccd9af3159e7e3082b50dc3953890e5757c6a9cefdbc00eec5"
+        }
+      ]
+    },
+    "/assets/images/projects/settlement-atlas-bench-walled-before.jpg": {
+      "width": 1200,
+      "height": 1028,
+      "sha256": "4da13f174668bbcce76d76eb5d8b0a69830300751de1d2cd056bcf4a81a0d890",
+      "webp": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-bench-walled-before-480w.webp",
+          "width": 480,
+          "height": 411,
+          "bytes": 29698,
+          "sha256": "b74fc5134326aa83ea9fdf6a8b68a697811b491fbe35b736e06fd81e2a4a8099"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-bench-walled-before-960w.webp",
+          "width": 960,
+          "height": 822,
+          "bytes": 89164,
+          "sha256": "dcafc8cc668f155df696f09a79d247bb3301b081065ebcdcbf28c2db5bc0d97a"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-bench-walled-before-480w.avif",
+          "width": 480,
+          "height": 411,
+          "bytes": 19369,
+          "sha256": "08281b6d3884f869e1291796673032c13e24660608dcb955eab664583831d175"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-bench-walled-before-960w.avif",
+          "width": 960,
+          "height": 822,
+          "bytes": 55853,
+          "sha256": "a9696cc65a4c7b642e306147052620f19c3e37a3bc7357dd7cd5ece1a60aa4a7"
+        }
+      ]
+    },
+    "/assets/images/projects/settlement-atlas-bridge-foot.jpg": {
+      "width": 1600,
+      "height": 1067,
+      "sha256": "088cf1a1feb2e0152a9fad2e2149d540c5632af874b3d190918399ac0303f6eb",
+      "webp": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-bridge-foot-480w.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 17646,
+          "sha256": "36eaffa389fccf514babeb616747ef7786f0cfdb6052e8ac5a5c62e54c4f9925"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-bridge-foot-960w.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 51226,
+          "sha256": "a6e7a7378babe70a2937ae086240b6521260e947df5c079b7b2261e05efb3fd3"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-bridge-foot-480w.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 11909,
+          "sha256": "02c19f5647094ddfe31cd132fd42e55f8c602fefe60a713cf6ae8e9264b723e8"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-bridge-foot-960w.avif",
+          "width": 960,
+          "height": 640,
+          "bytes": 31668,
+          "sha256": "f16e65983fceeb67bdebf7e8b3a4d543b656038d543f4eb3cbbe5e76d0c87e6c"
+        }
+      ]
+    },
+    "/assets/images/projects/settlement-atlas-thumb.jpg": {
+      "width": 1200,
+      "height": 900,
+      "sha256": "ccab3c88dd0c8ffb6a4a38a930f40d63b7961d964d357d359048cb596e23d2dd",
+      "webp": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-thumb-480w.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 29016,
+          "sha256": "8012479af7635f634ecb4161c8ea8383d363107b7a15535d37f900afaf85ddeb"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-thumb-960w.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 83332,
+          "sha256": "33656b44209eac4a413c5fcc4e91a993b6f322e0b6bec2b4136908ba045fabde"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-thumb-480w.avif",
+          "width": 480,
+          "height": 360,
+          "bytes": 20537,
+          "sha256": "9d60ac7ca21e99cad9c5a9baca175b390607de4215c65d0955f96ad37c0c5ad7"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-thumb-960w.avif",
+          "width": 960,
+          "height": 720,
+          "bytes": 54299,
+          "sha256": "1f13b52a5236f0a92f5379e9b96fe4d71adfd4a44d6d54f8f058958037b7e09b"
+        }
+      ]
+    },
+    "/assets/images/projects/settlement-atlas-town.jpg": {
+      "width": 1600,
+      "height": 1333,
+      "sha256": "95246ca531b24e3d7b235c886ed5b77e9cbd9c02d7cfd47289f8ded9fc699ae3",
+      "webp": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-town-480w.webp",
+          "width": 480,
+          "height": 400,
+          "bytes": 34390,
+          "sha256": "f66286222b45b5021b83a858327ab76084870a74b81677117b9d736cad272925"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-town-960w.webp",
+          "width": 960,
+          "height": 800,
+          "bytes": 105826,
+          "sha256": "79f023809bc7e56a292c225de7f4dbe2b8e6cd65d01149c17726670cabd39d5e"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-town-480w.avif",
+          "width": 480,
+          "height": 400,
+          "bytes": 22853,
+          "sha256": "fa19fc96180793caf468eabe3add63bdd89e6ad7fd63df43361d2560fac1e498"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-town-960w.avif",
+          "width": 960,
+          "height": 800,
+          "bytes": 71467,
+          "sha256": "f56336429825112e3ef57aeda22d025bcc43178babab7876bb6ca2d151fb8139"
+        }
+      ]
+    },
+    "/assets/images/projects/settlement-atlas-valley.jpg": {
+      "width": 1600,
+      "height": 1200,
+      "sha256": "881b8c1df5e81befabfe2ef337693967f552e4b58b52bd31833aa74f07b28752",
+      "webp": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-valley-480w.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 33550,
+          "sha256": "07461109d054fab7665cadd4600e2fb8f9a710ff5ac2f742cf46fe6c84962ce9"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-valley-960w.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 115452,
+          "sha256": "1c8a903fc946b2042a54e36a7c35b9af8575ce5aae8017875237ea516aa51d22"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-valley-480w.avif",
+          "width": 480,
+          "height": 360,
+          "bytes": 22387,
+          "sha256": "52d2cc8509453876cac3dd8fc9614cf45be272d02a1c560473cf5206b4fcb80e"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-valley-960w.avif",
+          "width": 960,
+          "height": 720,
+          "bytes": 73778,
+          "sha256": "084af7b84ac16416aed5c86e3c73d15f10dcfd2e027fe54b6de7c317787d9ba6"
+        }
+      ]
+    },
     "/assets/images/projects/six-springs-thumb.jpg": {
       "width": 1000,
       "height": 750,
