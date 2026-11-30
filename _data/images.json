@@ -515,6 +515,43 @@
         }
       ]
     },
+    "/assets/images/projects/settlement-atlas-blighted.jpg": {
+      "width": 1100,
+      "height": 1063,
+      "sha256": "9a44dc68acb1b9a181b6dc0c24784bd0c5fe818c0eba8b55f8b8495e881320f9",
+      "webp": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-blighted-480w.webp",
+          "width": 480,
+          "height": 464,
+          "bytes": 27134,
+          "sha256": "d16e736a56b009314604a46be01ed813ade0d52c168411151dbc5b1bbd81b9b4"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-blighted-960w.webp",
+          "width": 960,
+          "height": 928,
+          "bytes": 83034,
+          "sha256": "bfb6739c9d8dca8f4446726bd1b291c817a2074b51ebb575f6f82a10ef35cb2a"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-blighted-480w.avif",
+          "width": 480,
+          "height": 464,
+          "bytes": 17230,
+          "sha256": "dbbf71e4590d3369a06555a6f2949a25e2ba107fca8cc2f29136d90cf6a64aaf"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-blighted-960w.avif",
+          "width": 960,
+          "height": 928,
+          "bytes": 49057,
+          "sha256": "b5b750897699cbe1b7751b5ab2112d7ffb9518cf4cb405b5ebaef52b5ece508b"
+        }
+      ]
+    },
     "/assets/images/projects/settlement-atlas-bridge-foot.jpg": {
       "width": 1600,
       "height": 1067,
@@ -549,6 +586,154 @@
           "height": 640,
           "bytes": 31668,
           "sha256": "f16e65983fceeb67bdebf7e8b3a4d543b656038d543f4eb3cbbe5e76d0c87e6c"
+        }
+      ]
+    },
+    "/assets/images/projects/settlement-atlas-ext-fjord-codex.jpg": {
+      "width": 1120,
+      "height": 770,
+      "sha256": "62360947d86da32ed403975c50f556bddcf481d2f1f56066786b3579dce00840",
+      "webp": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-ext-fjord-codex-480w.webp",
+          "width": 480,
+          "height": 330,
+          "bytes": 40644,
+          "sha256": "55620b88aaa8dd739baf4ece03baf0f565760d90544aaed7b18e7cae7b031542"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-ext-fjord-codex-960w.webp",
+          "width": 960,
+          "height": 660,
+          "bytes": 130870,
+          "sha256": "7356408399c5ec3133fad949c015c472678f4047b15da6557cc397bfb4fea1ca"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-ext-fjord-codex-480w.avif",
+          "width": 480,
+          "height": 330,
+          "bytes": 31664,
+          "sha256": "7263e0378fa1ba3d6c948c28989a5c19cbb7b0391e233283cb4ceb4118edf5ee"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-ext-fjord-codex-960w.avif",
+          "width": 960,
+          "height": 660,
+          "bytes": 102069,
+          "sha256": "d9660d3094522dd7253c5604d8fd9e91e4da4b7074e6b1e43a8994059e49a1d7"
+        }
+      ]
+    },
+    "/assets/images/projects/settlement-atlas-five-looks.jpg": {
+      "width": 1920,
+      "height": 1068,
+      "sha256": "921c0dbf4ac6670ff2c1fbb864cf1795c374e20e79d4e8e2bdfa43385d8cc1cb",
+      "webp": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-five-looks-480w.webp",
+          "width": 480,
+          "height": 267,
+          "bytes": 23456,
+          "sha256": "4b201bb44f76c66926badd0d3c2c56a1f9907149580133a2b468b0ea908389d1"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-five-looks-960w.webp",
+          "width": 960,
+          "height": 534,
+          "bytes": 81488,
+          "sha256": "a98c7345809fb5d37ba953ee288a02ecbe33b484e12c01527eb22bcf3fb3cb30"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-five-looks-480w.avif",
+          "width": 480,
+          "height": 267,
+          "bytes": 16762,
+          "sha256": "bafb7415a4dd053e7056d44f53e03f17f0dc222745a8b6b8e80f47166bf329f6"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-five-looks-960w.avif",
+          "width": 960,
+          "height": 534,
+          "bytes": 55081,
+          "sha256": "5c22a0a29c21fd1864ae6119d7ab79d60c31ccbb5d4c870fa3c5fb820fc1ecce"
+        }
+      ]
+    },
+    "/assets/images/projects/settlement-atlas-gloamwater.jpg": {
+      "width": 1600,
+      "height": 1143,
+      "sha256": "7a358a03fb401a3e1910b0de7033a12b4663df406478b0f75d4641ffe61a08e5",
+      "webp": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-gloamwater-480w.webp",
+          "width": 480,
+          "height": 343,
+          "bytes": 43256,
+          "sha256": "c25380548d1590a994e09215880e60d49f40f08573488c0f4b456857be93a578"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-gloamwater-960w.webp",
+          "width": 960,
+          "height": 686,
+          "bytes": 149338,
+          "sha256": "94994fc1935aa357009bada616e38b4c7d9fd101ef21b3920572a1d0a6747ed8"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-gloamwater-480w.avif",
+          "width": 480,
+          "height": 343,
+          "bytes": 32358,
+          "sha256": "f56b9ebe8a66bef5d21aff6b61256cd7e1b5f93a53ff2461cf723355d1178e5c"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-gloamwater-960w.avif",
+          "width": 960,
+          "height": 686,
+          "bytes": 110179,
+          "sha256": "a43eab297402258efa173482250cd7b8c8c947dec11cd1c05e934187f7cce90a"
+        }
+      ]
+    },
+    "/assets/images/projects/settlement-atlas-harrowgate.jpg": {
+      "width": 1600,
+      "height": 1280,
+      "sha256": "a59b87ce60ce8e47ff9a845a8b424ee6b9a43091f29594df1b728988ec8188fa",
+      "webp": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-harrowgate-480w.webp",
+          "width": 480,
+          "height": 384,
+          "bytes": 33744,
+          "sha256": "c9de1d9eed405d8010c1b4b532495e1a85a5d6b59817546f3fc351e08415e432"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-harrowgate-960w.webp",
+          "width": 960,
+          "height": 768,
+          "bytes": 107620,
+          "sha256": "f7c8caf65528c09c458074381a21608b9856a20cb770b377b686e1c7eb041647"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/settlement-atlas-harrowgate-480w.avif",
+          "width": 480,
+          "height": 384,
+          "bytes": 24024,
+          "sha256": "d60e507f21485ac5455a25de15ea3b38f62bd8c95865759fe11e41b62507d93e"
+        },
+        {
+          "src": "/assets/images/projects/settlement-atlas-harrowgate-960w.avif",
+          "width": 960,
+          "height": 768,
+          "bytes": 76035,
+          "sha256": "223e0200f89b438674f32d6842a57ba286e386a271e6e6a279c8403681180884"
         }
       ]
     },
