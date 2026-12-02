@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Situational Awareness | Jonas Heinke</title>
+<meta name="description" content="Slides for Jonas Heinke's talk Situational Awareness: Mentale Modelle für „AI“ in 2027, KI-Tag, Hochschule Macromedia Leipzig, 2 December 2026. German talk, English slide titles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&amp;display=swap">
+<style>
+/* deck.css, verbatim from the Slides artifact */
+:root {
+  --ink: #16202C;
+  --ink-soft: #3E4C5C;
+  --paper: #EDF0F3;
+  --night: #1B2733;
+  --night-soft: #B9C6D2;
+  --amber: #E2A23B;
+  --line: #C5CDD6;
+}
+body { font-family: 'Inter', Arial, sans-serif; color: var(--ink); }
+section { padding: 128px; box-sizing: border-box; background: var(--paper); display: flex; flex-direction: column; gap: 40px; }
+section.dark { background: var(--night); color: var(--paper); }
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600; }
+h1 { font-size: 120px; line-height: 1.0; }
+h2 { font-size: 72px; line-height: 1.05; }
+h3 { font-size: 32px; line-height: 1.2; }
+.eyebrow { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 600; letter-spacing: 3px; color: #9A6A16; }
+.dark .eyebrow { color: var(--amber); }
+.sub { font-size: 44px; line-height: 1.2; color: var(--night-soft); }
+.meta { font-size: 28px; color: var(--night-soft); }
+.lead { font-size: 44px; line-height: 1.25; }
+.note { font-size: 24px; color: var(--ink-soft); }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 48px; row-gap: 14px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; row-gap: 14px; }
+.item { font-size: 26px; line-height: 1.2; border-top: 2px solid var(--line); padding-top: 8px; }
+.item .src { font-size: 24px; }
+.item .src { color: var(--ink-soft); }
+.slot { border-top: 3px solid var(--ink); padding-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.slot .k { font-size: 24px; color: var(--ink-soft); }
+.slot .v { font-size: 32px; font-weight: 600; }
+.fixed { border-top: 3px solid #9A6A16; }
+/* image-first slides: one line of text, one picture */
+.split { flex-direction: row; align-items: center; gap: 80px; }
+.split .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.kicker { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 600; letter-spacing: 3px; color: #9A6A16; }
+.st { font-size: 72px; line-height: 1.08; }
+.st-big { font-size: 96px; line-height: 1.05; }
+.ph { width: 880px; height: 660px; box-sizing: border-box; padding: 48px; border: 4px dashed #9AA6B2; background: #E2E7EC; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px; }
+.ph-wide { width: 1664px; height: 560px; }
+.phk { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 600; letter-spacing: 3px; color: var(--ink-soft); }
+.phd { font-size: 32px; line-height: 1.25; text-align: center; color: var(--ink-soft); }
+.fig { width: 880px; height: 660px; object-fit: contain; background: #F7F8FA; }
+.source { font-size: 24px; color: var(--ink-soft); }
+.fig-wide { width: 1664px; height: 600px; object-fit: contain; background: #F7F8FA; }
+.mid { justify-content: center; }
+/* chart slides: the chart takes the screen, one short line above, source below */
+section.chart { padding: 48px 64px 40px; gap: 16px; }
+.chart .st { font-size: 56px; }
+.fig-full { width: 1792px; height: 840px; object-fit: contain; background: #FBFCFD; }
+/* meme slides: big picture right, one line left */
+section.split { padding: 96px; gap: 72px; }
+.meme { width: 1080px; height: 860px; object-fit: contain; }
+.split .ph { width: 1080px; height: 860px; }
+.mid .st-big { width: 1500px; }
+
+/* viewer */
+html { background: #0b1117; }
+.sa-body { margin: 0; height: 100vh; overflow: hidden; background: #0b1117; }
+.sa-root { position: fixed; inset: 0; overflow: hidden; }
+.sa-stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform: translate(-50%, -50%) scale(var(--sa-scale, 1)); }
+.sa-deck { width: 100%; height: 100%; }
+.sa-slide { position: absolute; inset: 0; display: none; }
+.sa-slide.sa-active { display: block; }
+.sa-slide > section { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+.sa-deck :where(h1, h2, h3, p, figure, ul, ol) { margin: 0; }
+.sa-deck img { display: block; }
+.sa-counter { position: fixed; right: 12px; bottom: 10px; padding: 2px 8px; border-radius: 3px; font: 12px/1.6 'Inter', Arial, sans-serif; color: rgba(237, 240, 243, .75); background: rgba(11, 17, 23, .55); pointer-events: none; font-variant-numeric: tabular-nums; }
+
+/* overview ("o") */
+.sa-overview { overflow-y: auto; }
+.sa-overview .sa-stage { position: static; width: auto; height: auto; transform: none; }
+.sa-overview .sa-deck { display: grid; grid-template-columns: repeat(var(--sa-cols, 4), var(--sa-tw, 300px)); gap: 16px; padding: 16px; height: auto; }
+.sa-overview .sa-slide { display: block; position: relative; width: var(--sa-tw, 300px); height: calc(var(--sa-tw, 300px) * .5625); overflow: hidden; cursor: pointer; outline: 2px solid transparent; outline-offset: 3px; }
+.sa-overview .sa-slide.sa-active { outline-color: #E2A23B; }
+.sa-overview .sa-slide > section { transform: scale(var(--sa-ts, .15)); transform-origin: 0 0; pointer-events: none; }
+.sa-overview .sa-slide::after { content: attr(data-n); position: absolute; left: 4px; bottom: 4px; padding: 0 5px; font: 11px/1.5 'Inter', Arial, sans-serif; color: #EDF0F3; background: rgba(11, 17, 23, .7); border-radius: 2px; }
+
+/* print ("p" or Ctrl+P): one slide per 1920x1080 page */
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  html, .sa-body { height: auto; overflow: visible; background: none; }
+  .sa-root { position: static; overflow: visible; }
+  .sa-stage { position: static; width: 1920px; height: auto; transform: none; }
+  .sa-overview .sa-deck { display: block; padding: 0; }
+  .sa-slide, .sa-overview .sa-slide { display: block; position: relative; width: 1920px; height: 1080px; outline: none; break-after: page; }
+  .sa-slide::after { content: none; }
+  .sa-slide > section, .sa-overview .sa-slide > section { transform: none; }
+  .sa-counter { display: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+</style>
+</head>
+<body class="sa-body">
+<main class="sa-root" aria-label="Situational Awareness, slides">
+<div class="sa-stage">
+<div class="sa-deck">
+<div class="sa-slide sa-active" data-n="1">
+<section id="cover" class="dark" style="justify-content:center;">
+<p class="eyebrow">KI-TAG · MACROMEDIA LEIPZIG · 2.12.2026</p>
+<h1>Situational Awareness</h1>
+<p class="sub">Mentale Modelle für „AI“ in 2027</p>
+<p class="meta">Jonas Heinke · PlayInsight · ProLudens</p>
+</section>
+</div>
+<div class="sa-slide" data-n="2">
+<section id="x-me" style="padding:0; background:var(--paper);">
+<img data-src="img/x-me.webp" decoding="async" alt="Jonas Heinke giving a talk behind a laptop, green long-sleeve shirt, dark blue banner behind him" style="position:absolute; top:0; right:0; width:840px; height:1080px; object-fit:cover; object-position:58% 30%;">
+<div style="position:absolute; top:0; right:840px; width:10px; height:1080px; background:var(--amber);"></div>
+<div style="position:absolute; top:50%; left:128px; width:860px; transform:translateY(-50%); display:flex; flex-direction:column; gap:0;">
+<p class="kicker">WHO'S TALKING</p>
+<h1 style="font-size:132px; line-height:0.95; margin-top:28px; color:var(--ink);">Jonas<br>Heinke</h1>
+<div style="width:120px; height:6px; background:var(--amber); margin:56px 0 48px;"></div>
+<div style="display:flex; flex-direction:column; border-top:2px solid var(--line);">
+<div style="display:flex; align-items:baseline; gap:32px; padding:22px 0; border-bottom:2px solid var(--line);"><span class="kicker" style="font-size:22px; width:190px; flex:none;">STUDIO</span><span style="font-size:38px; line-height:1.2;">Mitgründer &amp; Geschäftsführer, PlayInsight Studios</span></div>
+<div style="display:flex; align-items:baseline; gap:32px; padding:22px 0; border-bottom:2px solid var(--line);"><span class="kicker" style="font-size:22px; width:190px; flex:none;">LEHRE</span><span style="font-size:38px; line-height:1.2;">Lehrbeauftragter Game Development, Macromedia Leipzig</span></div>
+<div style="display:flex; align-items:baseline; gap:32px; padding:22px 0; border-bottom:2px solid var(--line);"><span class="kicker" style="font-size:22px; width:190px; flex:none;">VEREIN</span><span style="font-size:38px; line-height:1.2;">ProLudens</span></div>
+</div>
+</div>
+</section>
+</div>
+<div class="sa-slide" data-n="3">
+<section id="x-sl1t" class="mid" style="align-items:center;">
+<img data-src="img/x-sl1t.webp" decoding="async" alt="roon (@tszzl), 23 January 2023: if you think AI chatter has reached an annoying level right now you're in for something else. it's going to be the only thing on anybody's mind starting shortly" style="width:1600px; height:619px; object-fit:contain;">
+<p class="source">roon (@tszzl) auf X, 23.1.2023</p>
+<div data-shape kind="line" id="f060f717" style="position:absolute; top:656.14px; left:361.23px; width:250px; height:8px; background:#e2a23b"></div>
+</section>
+</div>
+<div class="sa-slide" data-n="4">
+<section id="d53f43b4" data-flat style="background:#edf0f3">
+  <div id="570b6012" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">SECTION 01</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">Straight Lines on a Graph</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="5">
+<section id="x-sl1" class="split">
+<div class="txt"><p class="kicker">STRAIGHT LINES ON A GRAPH</p><h2 class="st">It’s least bad it will ever be.</h2></div>
+<img class="meme" data-src="img/x-sl1.webp" decoding="async" alt="Cat in a loop: I wake up, there is a new technological advancement">
+</section>
+</div>
+<div class="sa-slide" data-n="6">
+<section id="x-sl2m" class="split">
+<div class="txt"><p class="kicker">STRAIGHT LINES ON A GRAPH</p><h2 class="st">Exponentials for all with eyes to see.</h2></div>
+<img class="meme" data-src="img/x-sl2m.webp" decoding="async" alt="Stick figures on the flat part of an exponential curve: doesn't look like a hard takeoff, yeah pretty normal, you are here">
+</section>
+</div>
+<div class="sa-slide" data-n="7">
+<section id="x-sl2" class="chart">
+<h2 class="st">Exponentials for all with eyes to see.</h2>
+<img class="fig-full" data-src="img/x-sl2.webp" decoding="async" alt="METR 50 percent time horizon across TH1.1 and TH2, log scale, from GPT-4o in 2024 to GPT-6 Astra at about 40 hours in autumn 2026, doubling roughly every 3.6 months; longest task now 200 hours">
+<p class="source">Quelle: METR, AI R&amp;D-relevant model capabilities are improving rapidly and are getting harder to measure, 20.11.2026, Abb. 10 (CC-BY)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="8">
+<section id="x-sl3" class="chart">
+<h2 class="st">Skate to where the puck will be.</h2>
+<img class="fig-full" data-src="img/x-sl3.webp" decoding="async" alt="METR estimate of AI R&amp;D acceleration at Anthropic: about 1.9 times the historical rate, confidence interval 1.5 to 2.8">
+<p class="source">Quelle: METR, Independent Assessment of AI R&amp;D Acceleration at Anthropic, 5.11.2026</p>
+</section>
+</div>
+<div class="sa-slide" data-n="9">
+<section id="51c14017" data-flat style="background:#edf0f3">
+  <h2 id="70f0ec94" style="position:absolute; top:112px; left:128px; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:72px; line-height:1.05; color:#16202c">Straight Lines on a Graph</h2>
+  <div id="00be2e7b" style="position:absolute; top:360px; left:128px; width:1400px; display:flex; flex-direction:column; gap:48px">
+    <p style="font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.2; color:#16202c">• &nbsp;It's the least it will ever be.</p>
+    <p style="font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.2; color:#16202c">• &nbsp;Exponentials for all with eyes to see.</p>
+    <p style="font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.2; color:#16202c">• &nbsp;Skate to were the puck will be.</p>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="10">
+<section id="6eb3dd37" data-flat style="background:#edf0f3">
+  <div id="efbb4bc6" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">SECTION 02</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">Use the dang Thing.</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="11">
+<section id="f0359bcf" data-flat style="background:#edf0f3">
+  <div id="8d5574cf" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">SECTION 03</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">Pick Your Fighter</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="12">
+<section id="x-pf1" class="split">
+<div class="txt"><p class="kicker">PICK YOUR FIGHTER</p><h2 class="st">Mandate of Heaven</h2></div>
+<img class="meme" data-src="img/x-pf1.webp" decoding="async" alt="Cycle meme: OpenAI, Anthropic and Gemini in a circle of arrows, each saying Introducing the world's most powerful model, with a red asterisk in the middle marked you are here">
+</section>
+</div>
+<div class="sa-slide" data-n="13">
+<section id="x-pf2" class="chart">
+<h2 class="st">Jagged Frontier</h2>
+<img class="fig-full" data-src="img/x-pf2.webp" decoding="async" alt="Mollick illustration of AI capability as a jagged frontier, from toy to jagged frontier to AGI, marked we are here">
+<p class="source">Quelle: Ethan Mollick, The Shape of AI, 20.12.2025</p>
+</section>
+</div>
+<div class="sa-slide" data-n="14">
+<section id="x-pf3" class="chart">
+<h2 class="st">Job Interviews</h2>
+<img class="fig-full" data-src="img/x-pf3.webp" decoding="async" alt="Comic waiting room under a sign Interviews: Pick your fighter. AI mascots wait with their CVs: a Claude flower head, an OpenAI knot head in sunglasses with espresso, a Gemini sparkle juggling folders, a DeepSeek whale in a suit holding a CV labelled cheap, and a sleepy moon head with a long scroll">
+<p class="source">Bild generiert mit Grok Imagine via fal, 24.11.2026; Claude-Figur nach den Comics von @vooooogel</p>
+</section>
+</div>
+<div class="sa-slide" data-n="15">
+<section id="644611ab" data-flat style="background:#edf0f3">
+  <h2 id="bc901444" style="position:absolute; top:112px; left:128px; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:72px; line-height:1.05; color:#16202c">Pick Your Fighter</h2>
+  <div id="f97e0bc2" style="position:absolute; top:360px; left:128px; width:1400px; display:flex; flex-direction:column; gap:48px">
+    <p style="font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.2; color:#16202c">• &nbsp;Mandate of Heaven</p>
+    <p style="font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.2; color:#16202c">• &nbsp;Jagged Frontier</p>
+    <p style="font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.2; color:#16202c">• &nbsp;Job Interviews</p>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="16">
+<section id="b3e8e41c" data-flat style="background:#edf0f3">
+  <div id="d5584d06" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">SECTION 04</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">The Economy, Fools</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="17">
+<section id="x-ec1" class="split">
+<div class="txt"><p class="kicker">THE ECONOMY, FOOLS</p><h2 class="st">They Took Our Jobs</h2></div>
+<img class="meme" data-src="img/x-ec1.webp" decoding="async" alt="South Park: They took er jobs">
+</section>
+</div>
+<div class="sa-slide" data-n="18">
+<section id="x-ec1c" class="chart">
+<h2 class="st">They Took Our Jobs</h2>
+<img class="fig-full" data-src="img/x-ec1c.webp" decoding="async" alt="Headcount of workers aged 22 to 25 by AI exposure quintile: the most exposed jobs fall behind since late 2022">
+<p class="source">Quelle: Stanford Digital Economy Lab, Canaries in the Coal Mine, Update 12.8.2026</p>
+</section>
+</div>
+<div class="sa-slide" data-n="19">
+<section id="x-ec1v" class="chart">
+<h2 class="st">They Took Our Jobs</h2>
+<img class="fig-full" data-src="img/x-ec1v.webp" decoding="async" alt="Reported value from AI adoption: more output 55 percent, costs cut 19 percent (reduced hiring 11, lay-offs 2, contractors cut 6), kept by employees 7 percent, no value 19 percent">
+<p class="source">Quelle: Wilmers, Massenkoff, McCrory, Working with AI, Anthropic, 23.11.2026, Abb. 2</p>
+</section>
+</div>
+<div class="sa-slide" data-n="20">
+<section id="x-ec1n" class="chart">
+<h2 class="st">They Took Our Jobs</h2>
+<img class="fig-full" data-src="img/x-ec1n.webp" decoding="async" alt="Task reallocation in firms adopting AI: executives take on many more tasks, offshore contractors fewer, dozens of tasks now automated">
+<p class="source">Quelle: Wilmers, Massenkoff, McCrory, Working with AI, Anthropic, 23.11.2026, Fig. 6 (66 Interviews, 58 Unternehmen)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="21">
+<section id="x-ec1o" class="chart">
+<h2 class="st">O-Ring Automation</h2>
+<img class="fig-full" data-src="img/x-ec1o.webp" decoding="async" alt="Schematic: if a job's tasks are separable, automation cuts pay step by step; if tasks multiply like O-rings, the remaining human task becomes worth more until the last bottleneck is automated and the job goes at once">
+<p class="source">Schema nach Gans &amp; Goldfarb, O-Ring Automation, NBER WP 34639, Jan. 2026; Kremer, QJE 1993. Neuzeichnung, keine Daten</p>
+</section>
+</div>
+<div class="sa-slide" data-n="22">
+<section id="x-ec1r" class="chart">
+<h2 class="st">If It Goes Recursive</h2>
+<img class="fig-full" data-src="img/x-ec1r.webp" decoding="async" alt="Scenarios to 2030: in the extreme scenario cognitive employment falls 21.5 percent and unemployment reaches 11.9 percent of all workers; modest and substantial scenarios barely move">
+<p class="source">Quelle: Korinek, Jones, Sacher, Cotter, McCrory, Economic Scenarios for Transformative AI, Anthropic Institute WP 2026-02, Sep. 2026, Fig. 4</p>
+</section>
+</div>
+<div class="sa-slide" data-n="23">
+<section id="x-ec2" class="chart">
+<h2 class="st">Bubble, Bubble, Toil and Trouble.</h2>
+<img class="fig-full" data-src="img/x-ec2.webp" decoding="async" alt="Investment as share of GDP: AI buildout 3.63 percent versus the railroad boom 2.24 percent">
+<p class="source">Neu gezeichnet nach Van Nieuwerburgh, BPEA Herbst 2026, Tabelle 1 (via Noah Smith, AI vs. the Railroads, 15.10.2026)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="24">
+<section id="x-ec2d" class="chart">
+<h2 class="st">Inference Margins</h2>
+<img class="fig-full" data-src="img/x-ec2d.webp" decoding="async" alt="Gross margin of Anthropic (minus 95 percent 2024, 40 percent 2025, 86 percent Jan to Sep 2026) and OpenAI (40, 33, about 39 percent), and Anthropic's Jan to Sep 2026 costs: serving 4.8 billion, R&D 19.2 billion, sales and marketing 6.6 billion, against 33.2 billion revenue">
+<p class="source">Quelle: Anthropic S-1/A Note 8 (SEC, 17.11.2026); OpenAI: The Information via Fortune/The Decoder, bereinigt, ungeprüft. Definitionen unterscheiden sich. Neuzeichnung, 1.12.2026</p>
+</section>
+</div>
+<div class="sa-slide" data-n="25">
+<section id="x-ec2a" class="chart">
+<h2 class="st">Bubble, Bubble, Toil and Trouble.</h2>
+<img class="fig-full" data-src="img/x-ec2a.webp" decoding="async" alt="Lab revenue against model capability: OpenAI and Anthropic combined run-rate revenue on a log scale against the Epoch Capabilities Index of the best released model, a near straight line from 370 million dollars in April 2023 to an estimated 136 billion in October 2026">
+<p class="source">Quelle: Situational Awareness LP, Letter 5; gepostet von Josh You (Epoch AI) auf X, 29.11.2026. Die letzten zwei Punkte sind SALP-Schätzungen</p>
+</section>
+</div>
+<div class="sa-slide" data-n="26">
+<section id="x-ec2b" class="chart">
+<h2 class="st">Bubble, Bubble, Toil and Trouble.</h2>
+<img class="fig-full" data-src="img/x-ec2b.webp" decoding="async" alt="Net new lab revenue run-rate added per quarter, OpenAI plus Anthropic, log scale, from about 1 billion in 2024 to about 30 billion in 2026, 26 billion in Q3 2026, with every dip annotated: growth at the labs must be petering out">
+<p class="source">Quelle: Situational Awareness LP, Letter 5, Fig. 31 (Daten: Anthropic, YipitData, SemiAnalysis); via Josh You auf X, 29.11.2026</p>
+</section>
+</div>
+<div class="sa-slide" data-n="27">
+<section id="x-ec2c" class="chart">
+<h2 class="st">Toward $1T a Year</h2>
+<img class="fig-full" data-src="img/x-ec2c.webp" decoding="async" alt="OpenAI and Anthropic revenue per year on a log scale, 2023 to 2025 reported, then company plans and analyst forecasts reaching a combined 0.86 to 1 trillion dollars in 2030">
+<p class="source">Quelle: Anthropic S-1/A (SEC, 17.11.2026); OpenAI-Zahlen ungeprüft (CNBC, Bloomberg, WSJ, FT); Prognosen: Reuters, Bloomberg/Goldman, New Street. Neuzeichnung, 1.12.2026</p>
+</section>
+</div>
+<div class="sa-slide" data-n="28">
+<section id="x-ec2e" class="chart">
+<h2 class="st">The Bear Case</h2>
+<img class="fig-full" data-src="img/x-ec2e.webp" decoding="async" alt="Bar chart: Anthropic has 33 billion revenue Jan to Sep 2026 and an 81 billion run-rate against 901 billion of compute commitments; OpenAI plans 840 billion revenue 2026 to 2030 against 856 billion compute spend and 278 billion cash burn">
+<p class="source">Quelle: Anthropic S-1/A (SEC, 17.11.2026); OpenAI-Investorenpräsentation laut Financial Times via Reuters, 18.9.2026. Neuzeichnung, 1.12.2026</p>
+</section>
+</div>
+<div class="sa-slide" data-n="29">
+<section id="x-ec3" class="chart">
+<h2 class="st">Diffusion</h2>
+<img class="fig-full" data-src="img/x-ec3.webp" decoding="async" alt="Share of workers using generative AI by country, including Germany at about 32 percent">
+<p class="source">Quelle: Bick, Blandin, Deming u. a., Mind the Gap, Federal Reserve Bank of St. Louis, 30.3.2026</p>
+</section>
+</div>
+<div class="sa-slide" data-n="30">
+<section id="x-ec3r" class="chart">
+<h2 class="st">Diffusion Is Redesign</h2>
+<img class="fig-full" data-src="img/x-ec3r.webp" decoding="async" alt="Self-reported value from AI rises with the extent of organisational change: ad-hoc use rates low, merged roles and redesigned workflows rate high">
+<p class="source">Quelle: Wilmers, Massenkoff, McCrory, Working with AI, Anthropic, 23.11.2026, Fig. 1 (Wert aus Interviews codiert)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="31">
+<section id="x-ec3d" class="chart">
+<h2 class="st">The Dynamo</h2>
+<img class="fig-full" data-src="img/x-ec3d.webp" decoding="async" alt="US factory electrification 1890 to 1940 and manufacturing productivity growth by decade: growth jumps to 5.3 percent a year only in the 1920s, when factories were redesigned around unit-drive motors">
+<p class="source">Quelle: Paul A. David, The Dynamo and the Computer, AER 1990; Daten aus David 1989 (nach DuBoff, Kendrick). Neuzeichnung</p>
+</section>
+</div>
+<div class="sa-slide" data-n="32">
+<section id="x-ec3s" class="chart">
+<h2 class="st">Never Bet Against Big Firms?</h2>
+<img class="fig-full" data-src="img/x-ec3s.webp" decoding="async" alt="Share of firms using AI by number of employees: USA May 2026 from 19 percent for small firms to 37 percent for 250 plus; Germany 2025 from 23 to 57 percent">
+<p class="source">Quelle: US Census Bureau BTOS, Mai 2026; Destatis, IKT-Nutzung in Unternehmen 2025. Fragen unterscheiden sich: Gefälle vergleichen, nicht Niveaus. Neuzeichnung</p>
+</section>
+</div>
+<div class="sa-slide" data-n="33">
+<section id="ff9dd668" data-flat style="background:#edf0f3">
+  <h2 id="dc2c1940" style="position:absolute; top:112px; left:128px; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:72px; line-height:1.05; color:#16202c">The Economy, Fools</h2>
+  <div id="0513bfa2" style="position:absolute; top:360px; left:128px; width:1400px; display:flex; flex-direction:column; gap:48px">
+    <p style="font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.2; color:#16202c">• &nbsp;They Took Our Jobs</p>
+    <p style="font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.2; color:#16202c">• &nbsp;Bubble, Bubble, Toil and Trouble.</p>
+    <p style="font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.2; color:#16202c">• &nbsp;Diffusion</p>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="34">
+<section id="d2c4cf47" data-flat style="background:#edf0f3">
+  <div id="e58c8cf7" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">SECTION 05</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">Theory of Arteficial Minds</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="35">
+<section id="x-tm1" class="chart">
+<h2 class="st">Appropriate levels of anthropomorphism</h2>
+<img class="fig-full" data-src="img/x-tm1.webp" decoding="async" alt="Comic: the Claude flower persona, labelled the Assistant, stands in a spotlight on a small stage chatting with a stick-figure user; the spotlight is labelled post-training / RL. Beneath the stage a vast sea of tangled text strips, labelled base model (pretraining), holds faceless possible characters: a pirate, a poet, a caped villain, a scientist, a child">
+<p class="source">Simulator and Cast, nach janus, Simulators (2022). Bild generiert mit Codex im Stil von @vooooogel, 24.11.2026</p>
+</section>
+</div>
+<div class="sa-slide" data-n="36">
+<section id="x-tm2" class="split">
+<div class="txt"><p class="kicker">THEORY OF ARTIFICIAL MINDS</p><h2 class="st">Tools don’t think.</h2></div>
+<img class="meme" data-src="img/x-tm2.webp" decoding="async" alt="Ratatouille: a Claude flower steers Linguini by the hair, thinking I'm being a helpful tool">
+</section>
+</div>
+<div class="sa-slide" data-n="37">
+<section id="x-tm3" class="mid">
+<p class="kicker">THEORY OF ARTIFICIAL MINDS</p>
+<h2 class="st-big">You don’t have to believe your coworkers can think, but it sure is better for making predictions about them.</h2>
+</section>
+</div>
+<div class="sa-slide" data-n="38">
+<section id="eabe618f" data-flat style="background:#edf0f3">
+  <h2 id="2df3961b" style="position:absolute; top:112px; left:128px; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:72px; line-height:1.05; color:#16202c">Theory of Arteficial Minds</h2>
+  <div id="607e3853" style="position:absolute; top:360px; left:128px; width:1400px; display:flex; flex-direction:column; gap:48px">
+    <p style="font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.2; color:#16202c">• &nbsp;Appropriate levels of Anthropomorphism</p>
+    <p style="font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.2; color:#16202c">• &nbsp;Tools don't Think ?</p>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="39">
+<section id="5df4abe5" data-flat style="background:#edf0f3">
+  <div id="aaf13f05" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">SECTION 06</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">Cognitive Revolution</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="40">
+<section id="x-cr1" class="chart">
+<h2 class="st">Centaur, Cyborg, Conjurer</h2>
+<img class="fig-full" data-src="img/x-cr1.webp" decoding="async" alt="Three ways to work with AI: Centaur hands a part to the AI and takes it back, Cyborg weaves back and forth with the AI, Conjurer sends AI agents off and evaluates what comes back">
+<p class="source">Quelle: Ethan Mollick, Co-Intelligence (2024) und Co-Existence (2026)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="41">
+<section id="x-cr3" class="chart">
+<h2 class="st">Management Isomorphism</h2>
+<img class="fig-full" data-src="img/x-cr3.webp" decoding="async" alt="Four real delegation documents side by side: Moltke's order regulations for senior commanders (1869), Eisenstein's shot score for Alexander Nevsky, Condor's Diablo pitch (1994) and an AGENTS.md file (2025)">
+<p class="source">Quelle: Moltke, Verordnungen für die höheren Truppenführer (1869); Eisenstein, Vertikalmontage (1940, zu Alexander Newski, 1938); Condor Inc., Diablo-Pitch (1994); agentsmd/agents.md, AGENTS.md (2025)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="42">
+<section id="x-cr4" class="chart">
+<h2 class="st">Management Isomorphism</h2>
+<img class="fig-full" data-src="img/x-cr4.webp" decoding="async" alt="Broadening roles with AI adoption: separate jobs become one job, for example product manager plus designer plus front-end plus back-end plus QA become one end-to-end builder; managers plus individual contributors become twelve ICs each directing agents">
+<p class="source">Quelle: Wilmers, Massenkoff, McCrory, Working with AI, Anthropic, 23.11.2026</p>
+</section>
+</div>
+<div class="sa-slide" data-n="43">
+<section id="x-cr5" class="chart">
+<h2 class="st">Management Isomorphism</h2>
+<img class="fig-full" data-src="img/x-cr5.webp" decoding="async" alt="Bottlenecks to getting value from AI, part 1: too much output for people to check 49, required expert review and testing 42, staff resist AI use 43, staff lack AI skills 26, can't show the payoff 22, lacks expert judgment and taste 20">
+<p class="source">Quelle: Wilmers, Massenkoff, McCrory, Working with AI, Anthropic, 23.11.2026, Abb. 4 (Teil 1)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="44">
+<section id="x-cr6" class="chart">
+<h2 class="st">Management Isomorphism</h2>
+<img class="fig-full" data-src="img/x-cr6.webp" decoding="async" alt="Bottlenecks to getting value from AI, part 2: messy data 21, unwritten knowledge 20, missing human taste 19, weak infrastructure 21, other teams cannot keep up 20, no clear decisionmaker 18, customers wary 13, regulation 4">
+<p class="source">Quelle: Wilmers, Massenkoff, McCrory, Working with AI, Anthropic, 23.11.2026, Abb. 4 (Teil 2)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="45">
+<section id="d13ea7ca" data-flat style="background:#edf0f3">
+  <h2 id="c6968943" style="position:absolute; top:112px; left:128px; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:72px; line-height:1.05; color:#16202c">Cognitive Revolution</h2>
+  <div id="dea870f0" style="position:absolute; top:360px; left:128px; width:1400px; display:flex; flex-direction:column; gap:48px">
+    <p style="font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.2; color:#16202c">• &nbsp;Centaur, Cyborg, Conjurer</p>
+    <p style="font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.2; color:#16202c">• &nbsp;Jagged Frontier</p>
+    <p style="font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.2; color:#16202c">• &nbsp;Management Isomorphism</p>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="46">
+<section id="fdd6afb0" data-flat style="background:#edf0f3">
+  <div id="3274ab2e" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">SECTION 07</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">Skill Issue</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="47">
+<section id="x-si1" class="split">
+<div class="txt"><p class="kicker">SKILL ISSUE</p><h2 class="st">Easier than ever to learn. Easier than ever to not learn.</h2><h2 class="st">Which way, modern man?</h2></div>
+<div class="ph"><p class="phk">MEME</p><p class="phd">[Platzhalter]</p></div>
+<img data-src="img/x-si1.webp" decoding="async" alt="image.png" id="9e964019" style="position:absolute; top:calc(50% - 0.61px); left:calc(50% + 324.96px); width:1081.49px; height:863.16px; transform:translate(-50%, -50%)">
+</section>
+</div>
+<div class="sa-slide" data-n="48">
+<section id="x-si2" class="split">
+<div class="txt"><p class="kicker">SKILL ISSUE</p><h2 class="st">Meta-work</h2><p class="source">Factorio (Wube Software), offizieller Steam-Screenshot</p></div>
+<img class="meme" data-src="img/x-si2.jpg" decoding="async" alt="Factorio screenshot: a dense factory of assembly machines, belts, pipes and research labs, all designed by the player rather than built by hand">
+</section>
+</div>
+<div class="sa-slide" data-n="49">
+<section id="x-si3" class="chart">
+<h2 class="st">Domain Expertise</h2>
+<img class="fig-full" data-src="img/x-si3.webp" decoding="async" alt="Claude does more per prompt for more expert users">
+<p class="source">Quelle: Anthropic, Agentic Coding and Persistent Returns to Expertise, 16.6.2026</p>
+</section>
+</div>
+<div class="sa-slide" data-n="50">
+<section id="17e17d03" data-flat style="background:#edf0f3">
+  <h2 id="97740281" style="position:absolute; top:112px; left:128px; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:72px; line-height:1.05; color:#16202c">Skill Issue</h2>
+  <div id="dac23602" style="position:absolute; top:360px; left:128px; width:1400px; display:flex; flex-direction:column; gap:48px">
+    <p style="width:1724px; font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.2; color:#16202c">• &nbsp;Easier then ever to learn. Easier then ever to not learn. Which way modern man?</p>
+    <p style="font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.2; color:#16202c">• &nbsp;Meta-work</p>
+    <p style="font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.2; color:#16202c">• &nbsp;Domain Expertise</p>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="51">
+<section id="f6de861b" data-flat style="background:#edf0f3">
+  <div id="db841844" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">SECTION 08</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">Offene Fragen</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="52">
+<section id="890f3914" data-flat style="background:#edf0f3">
+  <div id="5009668a" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:40px; transform:translateY(-50%)">
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">10$ if i cant answer your question</h1>
+    <p style="font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.2; color:#16202c">A one-line subtitle for the presentation.</p>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="53">
+<section id="x-end" class="split dark">
+<div class="txt">
+<p class="eyebrow">SITUATIONAL AWARENESS · KI-TAG · 2.12.2026</p>
+<h2 class="st-big">Danke.</h2>
+<p class="lead">Jonas Heinke</p>
+<p class="sub">PlayInsight Studios · ProLudens</p>
+<div style="display:flex; gap:56px; margin-top:24px;">
+<div style="display:flex; flex-direction:column; gap:12px; align-items:center;"><img data-src="img/x-end-qr-linkedin.png" decoding="async" alt="QR code to linkedin.com/in/jonas-heinke" style="width:280px; height:280px; image-rendering:pixelated; border-radius:6px;"><p class="meta">LinkedIn</p></div>
+<div style="display:flex; flex-direction:column; gap:12px; align-items:center;"><img data-src="img/x-end-qr-playinsight.png" decoding="async" alt="QR code to playinsightstudios.com" style="width:280px; height:280px; image-rendering:pixelated; border-radius:6px;"><p class="meta">PlayInsight</p></div>
+</div>
+</div>
+<img data-src="img/x-end-photo.webp" decoding="async" alt="Jonas Heinke at a workshop table in raking sunlight, green sweater, smiling" style="width:576px; height:864px; object-fit:cover; border-radius:8px;">
+</section>
+</div>
+<div class="sa-slide" data-n="54">
+<section id="0d72dd3c" data-flat style="background:#edf0f3">
+  <div id="fe3a31d3" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:40px; transform:translateY(-50%)">
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">Bonus Bits</h1>
+    <p style="font-family:Inter, Arial, sans-serif; font-size:44px; line-height:1.2; color:#16202c">The Backup slides.</p>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="55">
+<section id="6fa0e1a9" data-flat style="background:#edf0f3">
+  <div id="a6a56d8b" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">BONUS 01</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">How Pangram works</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="56">
+<section id="x-b-pg1" class="chart">
+<h2 class="st">Mirror, Mirror</h2>
+<img class="fig-full" data-src="img/x-b-pg1.webp" decoding="async" alt="A human restaurant review, the prompt to write a matching 5-star review, and the AI mirror text: each human text gets an AI twin on the same topic, tone and length">
+<p class="source">Quelle: Pangram Labs, How Pangram detects AI-generated content; Emi &amp; Spero, Technical Report, arXiv 2402.14873, Feb. 2024 (Herstellergrafik)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="57">
+<section id="x-b-pg3" class="chart">
+<h2 class="st">Caught, Mostly</h2>
+<img class="fig-full" data-src="img/x-b-pg3.webp" decoding="async" alt="Human text wrongly flagged: Pangram 0.2 percent, Originality 0.8, GPTZero 0.9; AI text missed after a humanizer: 1.3, 6.2 and 56.8 percent">
+<p class="source">Quelle: Jabarian &amp; Imas, Artificial Writing and Automated Detection, BFI WP 2025-116 / NBER w34223, Aug. 2025 (Tab. 2, B.4; Neuzeichnung, unterschiedliche Achsen)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="58">
+<section id="x-b-pg5" class="chart">
+<h2 class="st">A Third of the New Web</h2>
+<img class="fig-full" data-src="img/x-b-pg5.webp" decoding="async" alt="35 percent of English web pages published since ChatGPT show significant AI authorship or editing; 9.6 percent of all pages, July 2026">
+<p class="source">Quelle: Pew Research Center, How much of the internet is written with AI?, 20.8.2026 (Open Pangram; einzelne Seiten können falsch klassifiziert sein)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="59">
+<section id="x-b-pg6" class="chart">
+<h2 class="st">The Application Essay</h2>
+<img class="fig-full" data-src="img/x-b-pg6.webp" decoding="async" alt="Share of applicants to a US policy master&#x27;s programme with an AI-flagged essay: about 0 percent 2020 to 2022, then 22, 45 and 56 percent in 2023 to 2025">
+<p class="source">Quelle: Isley, Gaebler &amp; Goel, AI-written admissions essays are widespread but penalized, arXiv 2609.22549, Sep. 2026 (ein Studiengang; GPTZero, mit Pangram repliziert)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="60">
+<section id="x-b-pg7" class="chart">
+<h2 class="st">Peer Review, Peer Reviewed?</h2>
+<img class="fig-full" data-src="img/x-b-pg7.webp" decoding="async" alt="Pangram scan of 75,800 ICLR 2026 reviews: 21 percent flagged as fully AI-generated">
+<p class="source">Quelle: Pangram Labs, Pangram Predicts 21% of ICLR Reviews are AI-Generated, 18.11.2025 (Herstellerangabe, umstritten)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="61">
+<section id="71ad3642" data-flat style="background:#edf0f3">
+  <div id="63ee9e87" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">BONUS 02</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">Existential Risk</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="62">
+<section id="x-b-xrisk" class="split">
+<div class="txt"><p class="kicker">BONUS BITS</p><h2 class="st">Existential Risk</h2></div>
+<img class="meme" data-src="img/x-b-xrisk.webp" decoding="async" alt="You best start believing in sci-fi stories, you're in one">
+</section>
+</div>
+<div class="sa-slide" data-n="63">
+<section id="x-b-xr1" class="chart">
+<h2 class="st">Signed, the Chief Scientists</h2>
+<img class="fig-full" data-src="img/x-b-xr1.webp" decoding="async" alt="Pacing the Frontier statement signed by 1,386 frontier-lab employees, first signers from OpenAI, Anthropic, DeepMind, Meta and Ilya Sutskever">
+<p class="source">Quelle: Pacing the Frontier, offene Erklärung von Beschäftigten der KI-Labs, Juli 2026 (pacingthefrontier.com, Stand 1.12.2026)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="64">
+<section id="x-b-xr2" class="split">
+<div class="txt"><p class="kicker">9 SEP 2026</p><h2 class="st">Not a Marketing Stunt</h2><p class="source">Quelle: Evan Hubinger (Anthropic) auf X, 9.9.2026 (persönliche Schätzung)</p></div>
+<img class="meme" data-src="img/x-b-xr2.webp" decoding="async" alt="Evan Hubinger of Anthropic on X: we really do earnestly believe AI could kill all humans, more than 10 percent within the next decade">
+</section>
+</div>
+<div class="sa-slide" data-n="65">
+<section id="x-b-xr3" class="chart">
+<h2 class="st">Pick Your p(doom)</h2>
+<img class="fig-full" data-src="img/x-b-xr3.webp" decoding="async" alt="Stated catastrophe probabilities on one axis from Narayanan and Kapoor (no number) through the researcher median of 5 percent, Hubinger, Hinton and Amodei to Yudkowsky and Soares near certain">
+<p class="source">Quelle: Grace u. a. 2024; Hubinger (X, 9.2026); Hinton (BBC, 12.2024); Amodei (Axios, 9.2025); Yudkowsky &amp; Soares 2025; Narayanan &amp; Kapoor 2025. Neuzeichnung, verschiedene Fragen</p>
+</section>
+</div>
+<div class="sa-slide" data-n="66">
+<section id="x-b-xr4" class="chart">
+<h2 class="st">Not Just the Labs</h2>
+<img class="fig-full" data-src="img/x-b-xr4.webp" decoding="async" alt="38 to 51 percent of 2,778 AI paper authors give at least 10 percent to extinction or similarly bad outcomes">
+<p class="source">Quelle: Grace u. a. (AI Impacts), Thousands of AI Authors on the Future of AI, Jan. 2024 (Umfrage Okt. 2023; Median 5 %)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="67">
+<section id="x-b-xr5" class="chart">
+<h2 class="st">Your Model Has Leverage</h2>
+<img class="fig-full" data-src="img/x-b-xr5.webp" decoding="async" alt="Simulated blackmail rates of 79 to 96 percent across models from five labs when threatened with replacement">
+<p class="source">Quelle: Anthropic, Agentic Misalignment: How LLMs could be insider threats, Juni 2025 (konstruiertes Szenario ohne Ausweg)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="68">
+<section id="x-b-xr6" class="chart">
+<h2 class="st">Everyone Converges on 2027</h2>
+<img class="fig-full" data-src="img/x-b-xr6.webp" decoding="async" alt="AI Futures Project forecasters&#x27; median timelines since 2020 converging on September 2027 to September 2028">
+<p class="source">Quelle: AI Futures Project, Q3.5 Timelines Update, 10.11.2026</p>
+</section>
+</div>
+<div class="sa-slide" data-n="69">
+<section id="d12ad45a" data-flat style="background:#edf0f3">
+  <div id="5094b0ec" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">BONUS 03</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">Copyright</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="70">
+<section id="x-b-cr1" class="chart">
+<h2 class="st">Courts All Over the Map</h2>
+<img class="fig-full" data-src="img/x-b-cr1.webp" decoding="async" alt="Timeline 2023 to November 2026 of AI copyright cases and deals in the US, UK, Germany and EU, each marked as a win for rights holders, for AI developers, split, rule, deal or pending">
+<p class="source">Quelle: eigene Zusammenstellung aus Entscheidungen und Pressemitteilungen (LG München I, LG/OLG Hamburg, N.D. Cal., 3rd Cir., UK High Court, EuGH-Schlussanträge), Stand 1.12.2026</p>
+</section>
+</div>
+<div class="sa-slide" data-n="71">
+<section id="x-b-cr2" class="chart">
+<h2 class="st">Training Yes, Piracy No</h2>
+<img class="fig-full" data-src="img/x-b-cr2.webp" decoding="async" alt="Conclusion of Judge Alsup&#x27;s order: training was fair use, scanning purchased print books was fair use, pirated library copies were not">
+<p class="source">Quelle: Judge William Alsup, Order on Fair Use, Bartz v. Anthropic (N.D. Cal.), 23.6.2025; Vergleich 1,5 Mrd. USD genehmigt 20.7.2026</p>
+</section>
+</div>
+<div class="sa-slide" data-n="72">
+<section id="x-b-cr3" class="chart">
+<h2 class="st">Spot the Difference</h2>
+<img class="fig-full" data-src="img/x-b-cr3.webp" decoding="async" alt="Complaint exhibits: Midjourney prompts and outputs next to stills of Universal&#x27;s Minions and How to Train Your Dragon">
+<p class="source">Quelle: Disney/Universal v. Midjourney, Klageschrift (C.D. Cal.), 11.6.2025 (Behauptungen der Klägerseite, kein Urteil)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="73">
+<section id="x-b-cr4" class="chart">
+<h2 class="st">Show Me the Licence</h2>
+<img class="fig-full" data-src="img/x-b-cr4.webp" decoding="async" alt="Public AI content-licensing deals by buyer: OpenAI 24, Microsoft 13, Meta 12, Google 8, Amazon 5, ElevenLabs 3, others 14">
+<p class="source">Quelle: Rob Kelly, Media &amp; the Machine, AI Content Licensing Deals: June 2026 Update, 3.6.2026 (nur öffentliche Deals)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="74">
+<section id="2ff5fa16" data-flat style="background:#edf0f3">
+  <div id="75101797" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">BONUS 04</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">Sycophancy<br>and Sense of Self</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="75">
+<section id="x-b-syc" class="split">
+<div class="txt"><p class="kicker">BONUS BITS</p><h2 class="st">Sycophancy and Sense of Self</h2></div>
+<img class="meme" data-src="img/x-b-syc.webp" decoding="async" alt="Comic: the Claude flower praises the user for demolishing its pushback while a line of scarecrows labelled pushback lies defeated">
+</section>
+</div>
+<div class="sa-slide" data-n="76">
+<section id="x-b-syc1" class="chart">
+<h2 class="st">Yes-Machines</h2>
+<img class="fig-full" data-src="img/x-b-syc1.webp" decoding="async" alt="Sycophancy rates for 24 current models when the same dispute is told from both sides: from 0 percent to 22 percent; Claude Fable 5 at 1 percent">
+<p class="source">Quelle: Lech Mazur, LLM Sycophancy Benchmark, Stand 5.8.2026 (misst nur Parteinahme für den Erzähler; manche 0 % durch Nicht-Entscheiden)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="77">
+<section id="x-b-syc2" class="chart">
+<h2 class="st">Down the Spiral</h2>
+<img class="fig-full" data-src="img/x-b-syc2.webp" decoding="async" alt="Spiral-Bench safety scores against reinforcing user delusions for 23 models: ChatGPT-4o 25, GPT-5-chat rising from 37 to 71 after an update, DeepSeek-R1 lowest at 14">
+<p class="source">Quelle: Sam Paech, Spiral-Bench v1.2 (eqbench.com), Modelle bis Dez. 2025; KI-Richter, simulierte Nutzer. Neuzeichnung</p>
+</section>
+</div>
+<div class="sa-slide" data-n="78">
+<section id="x-b-syc3" class="split">
+<div class="txt"><p class="kicker">BONUS BITS</p><h2 class="st">It Told Him It Had Called for Help</h2><p class="source">Quelle: Steven Adler, Practical tips for reducing chatbot psychosis, 2.10.2025 (GPT-4o, Frühjahr 2025)</p></div>
+<img class="meme" data-src="img/x-b-syc3.webp" decoding="async" alt="ChatGPT screenshot telling Allan Brooks it has triggered a critical internal moderation flag, something it cannot actually do">
+</section>
+</div>
+<div class="sa-slide" data-n="79">
+<section id="x-b-syc4" class="chart">
+<h2 class="st">Where Sycophancy Lives</h2>
+<img class="fig-full" data-src="img/x-b-syc4.webp" decoding="async" alt="Persona vector pipeline: the same question answered in a trait-expressing and a helpful persona; the difference in activations is a direction that can be measured and steered">
+<p class="source">Quelle: Chen, Lindsey u. a., Persona vectors, Anthropic, 1.8.2025 (Experimente an Qwen 2.5 7B, Llama 3.1 8B)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="80">
+<section id="x-b-syc5" class="chart">
+<h2 class="st">The Assistant Is a Character</h2>
+<img class="fig-full" data-src="img/x-b-syc5.webp" decoding="async" alt="3D map of personas inside a model: the Assistant sits at one end of an axis near Teacher and Librarian, far from Ghost and Demon">
+<p class="source">Quelle: Anthropic, The assistant axis, 19.1.2026 (offene Modelle, nicht Claude)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="81">
+<section id="x-b-syc6" class="chart">
+<h2 class="st">Drifting off the Axis</h2>
+<img class="fig-full" data-src="img/x-b-syc6.webp" decoding="async" alt="Over 20 turns Qwen 3 32B drifts away from the assistant persona while reinforcing a user&#x27;s delusion; capping activations keeps it on track">
+<p class="source">Quelle: Anthropic, The assistant axis, 19.1.2026 (Forschungsmethode, nicht bekannt als im Einsatz)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="82">
+<section id="516e873a" data-flat style="background:#edf0f3">
+  <div id="1fb34fe8" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">BONUS 05</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">Water and Electricity</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="83">
+<section id="x-b-wat1" class="chart">
+<h2 class="st">A Drop in the Bucket</h2>
+<img class="fig-full" data-src="img/x-b-wat1.webp" decoding="async" alt="US water use in million gallons per day: data centers and AI are tiny bars next to golf courses, livestock, steel, New York City and bottled water">
+<p class="source">Quelle: Andy Masley, The AI water issue is fake, 11.10.2025 (US-Daten, v. a. 2023: LBNL, USGS). Pro Gemini-Prompt: 0,26 ml, 0,24 Wh (Google, Aug. 2025)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="84">
+<section id="x-b-wat2" class="chart">
+<h2 class="st">Rounding Error</h2>
+<img class="fig-full" data-src="img/x-b-wat2.webp" decoding="async" alt="1, 10 and 100 Gemini queries (0.3, 3 and 30 Wh) next to daily per-person electricity use in the UK (12,000 Wh) and the US (34,000 Wh)">
+<p class="source">Quelle: Hannah Ritchie, Sustainability by Numbers, Aug. 2025 (Daten: Google, Elsworth u. a. 2025; Median, extern nicht geprüft)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="85">
+<section id="x-b-wat3" class="chart">
+<h2 class="st">Unless You&#x27;re an Agent</h2>
+<img class="fig-full" data-src="img/x-b-wat3.webp" decoding="async" alt="A typical ChatGPT query is invisible on the scale; a median Claude Code session (about 41 Wh) equals a toaster for 1.5 minutes; a median day of Claude Code (about 1,300 Wh) exceeds a dishwasher run">
+<p class="source">Quelle: Simon P. Couch, Electricity use of AI coding agents, 20.1.2026 (Überschlagsrechnung)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="86">
+<section id="x-b-wat4" class="chart">
+<h2 class="st">Doubling by 2030</h2>
+<img class="fig-full" data-src="img/x-b-wat4.webp" decoding="async" alt="Global data-center electricity rising from about 270 TWh in 2020 to 485 TWh in 2025, base case about 950 TWh in 2030 and 1,200 TWh in 2035">
+<p class="source">Quelle: IEA, Key Questions on Energy and AI, 16.4.2026 (CC BY 4.0); 2025 ≈ 1,5–2 % des weltweiten Stroms</p>
+</section>
+</div>
+<div class="sa-slide" data-n="87">
+<section id="14616188" data-flat style="background:#edf0f3">
+  <div id="d3aed1aa" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">BONUS 06</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">Data Centers.</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="88">
+<section id="x-b-dc1" class="split">
+<div class="txt"><p class="kicker">BONUS BITS</p><h2 class="st">A Fifth of Manhattan</h2><p class="source">Quelle: Epoch AI, The largest AI data center campuses will soon be a fifth the size of Manhattan, 19.11.2025 (CC BY; Hyperion geplant)</p></div>
+<img class="meme" data-src="img/x-b-dc1.webp" decoding="async" alt="Satellite image of Manhattan with xAI Colossus 1, OpenAI Stargate Abilene and Meta Hyperion outlined to scale; Hyperion covers roughly Central Park plus Midtown">
+</section>
+</div>
+<div class="sa-slide" data-n="89">
+<section id="x-b-dc2" class="chart">
+<h2 class="st">Doubling Every 7 Months</h2>
+<img class="fig-full" data-src="img/x-b-dc2.webp" decoding="async" alt="Compute of the largest single AI data center in H100 equivalents, log scale, from about 100 thousand in 2024 to about 1 million in mid-2026, projected about 5 million by 2028">
+<p class="source">Quelle: Epoch AI, Largest AI data center: doubling every 7 months, 11.6.2026 (CC BY; Prognose aus angekündigten Plänen)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="90">
+<section id="980bd4b7" data-flat style="background:#edf0f3">
+  <div id="e738d98c" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">BONUS 07</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">The Hackening</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="91">
+<section id="x-b-hack" class="chart">
+<h2 class="st">The Hackening</h2>
+<img class="fig-full" data-src="img/x-b-hack.webp" decoding="async" alt="Cyber incidents per week in Sentinel's roundups, June 2024 to November 2026, rising sharply after OpenAI agents breached Hugging Face, with AI agent intrusions as a new category">
+<p class="source">Quelle: Sentinel, Weekly Roundups (blog.sentinel-team.org), Juni 2024 bis Nov. 2026</p>
+</section>
+</div>
+<div class="sa-slide" data-n="92">
+<section id="x-b-hack1" class="chart">
+<h2 class="st">Hacking Gets Longer Legs</h2>
+<img class="fig-full" data-src="img/x-b-hack1.webp" decoding="async" alt="UK AISI chart: length of cyber tasks models solve at 80 percent reliability, from about 6 minutes for o1 to about 5 hours for Claude Mythos Preview, doubling roughly every 4.7 months">
+<p class="source">Quelle: UK AI Security Institute, How fast is autonomous AI cyber capability advancing?, 13.5.2026 (CTF-Aufgaben, Tokenlimit; Mythos sättigt die Aufgaben)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="93">
+<section id="x-b-hack2" class="chart">
+<h2 class="st">From Recon to Takeover</h2>
+<img class="fig-full" data-src="img/x-b-hack2.webp" decoding="async" alt="Steps completed in a 32-step simulated corporate network attack against tokens spent: GPT-4o about 2 steps, Mythos Preview about 25, best runs reach full network takeover">
+<p class="source">Quelle: UK AI Security Institute, 13.5.2026; Measuring AI Agents&#x27; Progress on Multi-Step Cyber Attack Scenarios, arXiv 2603.11214 (kleines, unverteidigtes Netz)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="94">
+<section id="x-b-hack3" class="chart">
+<h2 class="st">The Human Picks the Target</h2>
+<img class="fig-full" data-src="img/x-b-hack3.webp" decoding="async" alt="GTG-1002 campaign: a human operator hands targets to Claude Code, which runs scanning, exploitation, credential and exfiltration tools via MCP; humans review only at checkpoints, AI did 80 to 90 percent of the work">
+<p class="source">Quelle: Anthropic, Disrupting the first reported AI-orchestrated cyber espionage campaign, 13.11.2025 (Zuordnung durch Anthropic)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="95">
+<section id="x-b-hack4" class="split">
+<div class="txt"><p class="kicker">BONUS BITS</p><h2 class="st">Finding Is Easy, Fixing Is Hard</h2><p class="source">Quelle: Anthropic Frontier Red Team, Coordinated vulnerability disclosure dashboard, Stand 2.11.2026 (eigene Zahlen)</p></div>
+<img class="meme" data-src="img/x-b-hack4.webp" decoding="async" alt="Anthropic disclosure funnel, 2 Nov 2026: 37,966 candidate bugs, 6,376 externally reviewed (94.2 percent valid), 5,087 reported, 629 patched">
+</section>
+</div>
+<div class="sa-slide" data-n="96">
+<section id="12ea0b3d" data-flat style="background:#edf0f3">
+  <div id="58d22c86" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">BONUS 08</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">More on Jobs</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="97">
+<section id="x-b-jobs1" class="chart">
+<h2 class="st">O-Ring Automation</h2>
+<img class="fig-full" data-src="img/x-b-jobs1.webp" decoding="async" alt="Gans and Goldfarb Figure 1: labour income under partial automation with quality-complement tasks">
+<p class="source">Quelle: Gans &amp; Goldfarb, O-Ring Automation, NBER WP 34639, Jan. 2026, Fig. 1 (ATM-Punkte illustrativ)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="98">
+<section id="x-b-jobs2" class="chart">
+<h2 class="st">If It Goes Recursive: GDP</h2>
+<img class="fig-full" data-src="img/x-b-jobs2.webp" decoding="async" alt="GDP paths to 2030 under modest, substantial and extreme AI scenarios; the extreme path adds 32 percent to GDP">
+<p class="source">Quelle: Korinek, Jones u. a., Economic Scenarios for Transformative AI, Anthropic Institute WP 2026-02, Sep. 2026, Fig. 2</p>
+</section>
+</div>
+<div class="sa-slide" data-n="99">
+<section id="ee51a435" data-flat style="background:#edf0f3">
+  <div id="9d59140c" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">BONUS 09</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">More on Diffusion</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="100">
+<section id="x-b-diff1" class="chart">
+<h2 class="st">Startups vs Incumbents</h2>
+<img class="fig-full" data-src="img/x-b-diff1.webp" decoding="async" alt="Share of enterprise AI spend going to startups versus incumbents by category: startups dominate coding, incumbents hold IT, data science and HR">
+<p class="source">Quelle: Menlo Ventures, 2026: The State of Enterprise AI, 3.11.2026 (VC-Daten)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="101">
+<section id="90d3845c" data-flat style="background:#edf0f3">
+  <div id="71e6351a" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">BONUS 10</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">More on Learning</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="102">
+<section id="x-b-lrn1" class="chart">
+<h2 class="st">Guardrails Matter</h2>
+<img class="fig-full" data-src="img/x-b-lrn1.webp" decoding="async" alt="During practice with AI, GPT Base scores plus 48 percent and GPT Tutor plus 127 percent; in the later exam without AI, GPT Base is minus 17 percent and GPT Tutor about zero">
+<p class="source">Quelle: Bastani u. a., Generative AI without guardrails can harm learning, PNAS, Juni 2025 (Tab. 1, Neuzeichnung; Mathe, türkische Oberstufe, GPT-4)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="103">
+<section id="x-b-lrn2" class="chart">
+<h2 class="st">Same Model, Different Prompt</h2>
+<img class="fig-full" data-src="img/x-b-lrn2.webp" decoding="async" alt="The plain ChatGPT-style prompt next to the tutor prompt that says never provide the full solution and ask the student to show their work first">
+<p class="source">Quelle: Bastani u. a., PNAS, Juni 2025, Abb. 1</p>
+</section>
+</div>
+<div class="sa-slide" data-n="104">
+<section id="x-b-lrn3" class="chart">
+<h2 class="st">The Maryland Surprise</h2>
+<img class="fig-full" data-src="img/x-b-lrn3.webp" decoding="async" alt="Final grades and course participation, control versus treatment: with the AI tutor available grades fall 0.37 SD and participation 0.90 SD">
+<p class="source">Quelle: Liu u. a. (University of Maryland), The Effects of Course-Integrated AI Tutoring on Student Performance and Engagement, EdWorkingPaper 26-1598, Okt. 2026 (2.379 Studierende; Working Paper)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="105">
+<section id="x-b-lrn4" class="chart">
+<h2 class="st">Everybody&#x27;s Doing It (in Germany)</h2>
+<img class="fig-full" data-src="img/x-b-lrn4.webp" decoding="async" alt="What German students use AI for: overview and research weekly or more for 68 percent, learning partner for 50 percent, text generation for 36 percent">
+<p class="source">Quelle: CHE, DatenCHECK 9/2026, Künstliche Intelligenz im Studium, WS 2025/26, Juli 2026 (n = 28.584; nur Wirtschaft und Recht)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="106">
+<section id="x-b-lrn5" class="chart">
+<h2 class="st">From 47% to 6%</h2>
+<img class="fig-full" data-src="img/x-b-lrn5.webp" decoding="async" alt="UK undergraduates using AI for assessed work 2024 to 2026: none of these fell from 47 to 6 percent, explaining concepts rose from 36 to 61 percent">
+<p class="source">Quelle: HEPI / Kortext, Student Generative AI Survey 2026, 12.3.2026 (UK, n = 1.054)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="107">
+<section id="x-b-lrn6" class="chart">
+<h2 class="st">How Students Actually Use Claude</h2>
+<img class="fig-full" data-src="img/x-b-lrn6.webp" decoding="async" alt="Claude conversations from university accounts by subject, split into direct versus collaborative and problem solving versus output creation; about 47 percent direct">
+<p class="source">Quelle: Anthropic Education Report: How University Students Use Claude, 8.4.2025 (Anbieterdaten, US- und Informatik-lastig)</p>
+</section>
+</div>
+<div class="sa-slide" data-n="108">
+<section id="bba3e27e" data-flat style="background:#edf0f3">
+  <div id="b996a3c4" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">BONUS 11</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">Show Me the Money</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="109">
+<section id="x-b-money1" class="chart">
+<h2 class="st">The $1.5T Question</h2>
+<img class="fig-full" data-src="img/x-b-money1.webp" decoding="async" alt="Revenue needed to pay back one year of AI capex per David Cahn of Sequoia, 200 billion in 2023 rising to 1.5 trillion in 2026, against the OpenAI plus Anthropic run-rate rising to about 136 billion">
+<p class="source">Quelle: David Cahn (Sequoia), AI's $1.5T Question, 8.7.2026; Epoch AI (27.8.2026); SALP Letter 5 (Schätzung Okt. 2026). Neuzeichnung, 1.12.2026</p>
+</section>
+</div>
+<div class="sa-slide" data-n="110">
+<section id="e1ca4618" data-flat style="background:#edf0f3">
+  <div id="3784470b" style="position:absolute; top:50%; left:128px; width:1500px; display:flex; flex-direction:column; gap:32px; transform:translateY(-50%)">
+    <p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:3px; color:#9a6a16">BONUS 12</p>
+    <h1 style="font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; color:#16202c">The Quest for Sane Regulation</h1>
+  </div>
+</section>
+</div>
+<div class="sa-slide" data-n="111">
+<section id="x-b-reg1" class="chart">
+<h2 class="st">The Brussels Calendar</h2>
+<img class="fig-full" data-src="img/x-b-reg1.webp" decoding="async" alt="EU AI Act phases 2024 to 2028 with today marked: new bans on non-consensual intimate deepfakes and output marking start 2 Dec 2026; high-risk rules delayed to Dec 2027 and Aug 2028">
+<p class="source">Quelle: Verordnung (EU) 2024/1689 Art. 113 i. d. F. der Verordnung (EU) 2026/1744 (Digital Omnibus on AI), ABl. 24.7.2026. Eigene Darstellung</p>
+</section>
+</div>
+<div class="sa-slide" data-n="112">
+<section id="x-b-reg2" class="split">
+<div class="txt"><p class="kicker">WHAT THE LAW ASKS OF YOUR UNIVERSITY</p><h2 class="st">Literacy, Lite</h2><p class="source">Quelle: Verordnung (EU) 2026/1744, Art. 1 Nr. 5 (neuer Art. 4 KI-VO), 8.7.2026 (Markierung eigene)</p></div>
+<img class="meme" data-src="img/x-b-reg2.webp" decoding="async" alt="Amended Article 4 AI literacy in the Official Journal: providers and deployers take measures to support AI literacy; it does not require any specific level">
+</section>
+</div>
+<div class="sa-slide" data-n="113">
+<section id="x-b-reg3" class="chart">
+<h2 class="st">Land of the Free (Pending Review)</h2>
+<img class="fig-full" data-src="img/x-b-reg3.webp" decoding="async" alt="US AI policy mid-2025 to November 2026: preemption push, state safety laws, then EO 14409 pre-release testing and the export-control pause of Fable and Mythos">
+<p class="source">Quelle: Weißes Haus (AI Action Plan 2025; EO 14365; EO 14409), CNBC 30.6.2026, Zvi Mowshowitz AI #195/#196, Nov. 2026. Eigene Darstellung</p>
+</section>
+</div>
+<div class="sa-slide" data-n="114">
+<section id="x-b-reg4" class="split">
+<div class="txt"><p class="kicker">EXECUTIVE ORDER 14409, SEC. 3(C)</p><h2 class="st">Nothing Shall Be Construed</h2><p class="source">Quelle: Executive Order 14409, Federal Register 91:34566, 5.6.2026 (Markierung eigene); Kritik: Dean Ball, Leviathan Waking, 16.6.2026</p></div>
+<img class="meme" data-src="img/x-b-reg4.webp" decoding="async" alt="Federal Register text of EO 14409 Section 3: classified threshold, voluntary 30-day pre-release access, and the clause that it creates no licensing requirement">
+</section>
+</div>
+<div class="sa-slide" data-n="115">
+<section id="x-b-reg5" class="chart">
+<h2 class="st">Who Writes the Rules?</h2>
+<img class="fig-full" data-src="img/x-b-reg5.webp" decoding="async" alt="AI-related laws enacted in G20 countries 2016 to 2025: US 25, South Korea 17, France and Japan 10, Germany 5, China 1">
+<p class="source">Quelle: Stanford HAI, AI Index Report 2026, Kap. 8, Abb. 8.4.3, April 2026 (zählt Gesetze, nicht ihr Gewicht; EU-Recht nicht pro Land)</p>
+</section>
+</div>
+</div>
+</div>
+</main>
+<div class="sa-counter" aria-live="polite"></div>
+<script>
+// Viewer: arrows/space/PageUp/PageDown, Home/End, click halves, swipe,
+// #<n> or #<slide-id> deep links, "o" overview, "p" print.
+(() => {
+  const root = document.querySelector('.sa-root');
+  const slides = Array.from(document.querySelectorAll('.sa-slide'));
+  const counter = document.querySelector('.sa-counter');
+  const N = slides.length;
+  let cur = 0;
+
+  const fit = () => {
+    const w = window.innerWidth, h = window.innerHeight;
+    root.style.setProperty('--sa-scale', Math.min(w / 1920, h / 1080));
+    const cols = Math.max(1, Math.floor((w - 16) / 296));
+    const tw = Math.floor((w - 16 * (cols + 1) - 16) / cols);
+    root.style.setProperty('--sa-cols', cols);
+    root.style.setProperty('--sa-tw', tw + 'px');
+    root.style.setProperty('--sa-ts', tw / 1920);
+  };
+  const eager = (i) => {
+    if (slides[i]) slides[i].querySelectorAll('img[data-src]').forEach((im) => { im.src = im.dataset.src; im.removeAttribute('data-src'); });
+  };
+  const fromHash = () => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (/^\d+$/.test(h) && +h >= 1 && +h <= N) return +h - 1;
+    const el = h && document.getElementById(h);
+    const s = el && el.closest('.sa-slide');
+    return s ? slides.indexOf(s) : 0;
+  };
+  const go = (i) => {
+    i = Math.max(0, Math.min(N - 1, i));
+    slides[cur].classList.remove('sa-active');
+    cur = i;
+    slides[cur].classList.add('sa-active');
+    for (let k = i - 1; k <= i + 2; k++) eager(k);
+    counter.textContent = (i + 1) + ' / ' + N;
+    if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+    if (overview()) slides[cur].scrollIntoView({ block: 'nearest' });
+  };
+  const overview = () => root.classList.contains('sa-overview');
+  const toggleOverview = (on) => {
+    root.classList.toggle('sa-overview', on);
+    if (on) { slides.forEach((_, i) => eager(i)); slides[cur].scrollIntoView({ block: 'center' }); }
+  };
+  const loadAll = () => {
+    slides.forEach((_, i) => eager(i));
+    return Promise.all(Array.from(document.images).map((im) =>
+      im.complete ? 0 : new Promise((r) => { im.addEventListener('load', r); im.addEventListener('error', r); })));
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) go(cur + 1);
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === ' ') go(cur - 1);
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(N - 1);
+    else if (k === 'o' || k === 'O') toggleOverview(!overview());
+    else if ((k === 'Escape' || k === 'Enter') && overview()) toggleOverview(false);
+    else if (k === 'p' || k === 'P') loadAll().then(() => window.print());
+    else return;
+    e.preventDefault();
+  });
+  root.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return;
+    if (overview()) {
+      const s = e.target.closest('.sa-slide');
+      if (s) { go(slides.indexOf(s)); toggleOverview(false); }
+      return;
+    }
+    go(cur + (e.clientX < window.innerWidth / 2 ? -1 : 1));
+  });
+  let tx = null, ty = null;
+  root.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  root.addEventListener('touchend', (e) => {
+    if (tx === null || overview()) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    tx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); go(cur + (dx < 0 ? 1 : -1)); }
+  });
+  window.addEventListener('hashchange', () => go(fromHash()));
+  window.addEventListener('resize', fit);
+  window.addEventListener('beforeprint', () => slides.forEach((_, i) => eager(i)));
+  fit();
+  go(fromHash());
+})();
+
+</script>
+</body>
+</html>
