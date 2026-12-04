@@ -4,8 +4,8 @@ title: "SRD Framework"
 description: "A multi-system tabletop RPG reference built for humans in a browser and agents over HTTP: six searchable libraries, price ledgers, campaign maps, scan-checked rulebooks, a character burner and seeded random tables."
 status: released
 tags: [astro, ttrpg, adnd, stars-without-number, wwn, cwn, burning-wheel, agents, web-dev]
-thumbnail: /assets/images/projects/srd-framework-thumb.png
-image: /assets/images/projects/srd-framework-thumb.png
+thumbnail: /assets/images/projects/srd-framework-thumb.jpg
+image: /assets/images/projects/srd-framework-thumb.jpg
 show_thumbnail: false
 demo_url: https://srd.allknivesnobagel.com
 last_modified_at: 2026-12-04
