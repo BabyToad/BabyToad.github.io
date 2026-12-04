@@ -885,40 +885,225 @@
         }
       ]
     },
+    "/assets/images/projects/srd-framework-bw-rules-map.jpg": {
+      "width": 1344,
+      "height": 850,
+      "sha256": "aec18c2efc094d689401fb6410150e09461d917f2392269ce8f59dddf6abbd5b",
+      "webp": [
+        {
+          "src": "/assets/images/projects/srd-framework-bw-rules-map-480w.webp",
+          "width": 480,
+          "height": 304,
+          "bytes": 13110,
+          "sha256": "bc84894e7e1c4714cdf252f884fded0a06eecf05fd7418d23d86d0febe871eb6"
+        },
+        {
+          "src": "/assets/images/projects/srd-framework-bw-rules-map-960w.webp",
+          "width": 960,
+          "height": 607,
+          "bytes": 39248,
+          "sha256": "25df43470d6501432c3b430996ff2a6ec40e0a14d083649688299a7c3aef2f8f"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/srd-framework-bw-rules-map-480w.avif",
+          "width": 480,
+          "height": 304,
+          "bytes": 10054,
+          "sha256": "661f52a8aa9a1276e002b6ba5844033824a2adba20814180415bbba3dd89bcb6"
+        },
+        {
+          "src": "/assets/images/projects/srd-framework-bw-rules-map-960w.avif",
+          "width": 960,
+          "height": 607,
+          "bytes": 26066,
+          "sha256": "15aa68350235cfb2db27382e213e770af37160136a0ca35adc590158b5549161"
+        }
+      ]
+    },
+    "/assets/images/projects/srd-framework-economics.jpg": {
+      "width": 1344,
+      "height": 850,
+      "sha256": "446762d60dd85d5b5bd878475f0b14007b8873320fd903336d467b74970d2f32",
+      "webp": [
+        {
+          "src": "/assets/images/projects/srd-framework-economics-480w.webp",
+          "width": 480,
+          "height": 304,
+          "bytes": 11580,
+          "sha256": "6e68bbb4ef78ebafed799f923de9f9c8fc53f850021fd495d2a63c494d14cf66"
+        },
+        {
+          "src": "/assets/images/projects/srd-framework-economics-960w.webp",
+          "width": 960,
+          "height": 607,
+          "bytes": 30930,
+          "sha256": "ff82afe9903323ea8b5a60c257ccafc5619de7f89ce04a8e48a5106132e16513"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/srd-framework-economics-480w.avif",
+          "width": 480,
+          "height": 304,
+          "bytes": 7938,
+          "sha256": "da9326ac03fd37863fa1ef34098dc2fe764490c78246d409b91636f1826a1d19"
+        },
+        {
+          "src": "/assets/images/projects/srd-framework-economics-960w.avif",
+          "width": 960,
+          "height": 607,
+          "bytes": 22908,
+          "sha256": "e5c77325e2ea9bab3506c30c5a330c64f04b3bf7528b18b082efac0882fb7dfe"
+        }
+      ]
+    },
+    "/assets/images/projects/srd-framework-reading.jpg": {
+      "width": 1344,
+      "height": 850,
+      "sha256": "6e3a44a380355abe53612beca4b32a7844ff89ab22fc90f33979d9cd3bbad9fb",
+      "webp": [
+        {
+          "src": "/assets/images/projects/srd-framework-reading-480w.webp",
+          "width": 480,
+          "height": 304,
+          "bytes": 9284,
+          "sha256": "862771897705037a8cf37314ecee2dad2de93182508269e77bb39498ef7a82b9"
+        },
+        {
+          "src": "/assets/images/projects/srd-framework-reading-960w.webp",
+          "width": 960,
+          "height": 607,
+          "bytes": 26544,
+          "sha256": "c16756dce1b49464bcd333b987e48aa7a3a9979f8365a8fb8ea7c919ece03d01"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/srd-framework-reading-480w.avif",
+          "width": 480,
+          "height": 304,
+          "bytes": 7022,
+          "sha256": "ae56aa81121513171cecb58087eaa9d2e86b03042dc30d1f38b4f5cfbdb9e166"
+        },
+        {
+          "src": "/assets/images/projects/srd-framework-reading-960w.avif",
+          "width": 960,
+          "height": 607,
+          "bytes": 18390,
+          "sha256": "ff4bf6a272ee6cdd5ed44e4acedb33bfa96520102a6b8ddd44d9e65cebe3f210"
+        }
+      ]
+    },
+    "/assets/images/projects/srd-framework-shelf.jpg": {
+      "width": 1264,
+      "height": 800,
+      "sha256": "8a5b0b839b0d31de42d2417f1f285cf664bd418fd5a1c428ebca733ca0d22f73",
+      "webp": [
+        {
+          "src": "/assets/images/projects/srd-framework-shelf-480w.webp",
+          "width": 480,
+          "height": 304,
+          "bytes": 14646,
+          "sha256": "f2af56d7ecb65530fddb819d42650aac720b499c7fe28bf4624da256db7a48e1"
+        },
+        {
+          "src": "/assets/images/projects/srd-framework-shelf-960w.webp",
+          "width": 960,
+          "height": 608,
+          "bytes": 44630,
+          "sha256": "d24e9c2b3d09ba8dd90b707e6a8738adcb9b98cc202c39b4ba4e51902a5317d0"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/srd-framework-shelf-480w.avif",
+          "width": 480,
+          "height": 304,
+          "bytes": 10974,
+          "sha256": "3c3ce2861ae972235f54316e511895e31e1db6883ffc3874d8dce6f1e7a57ae4"
+        },
+        {
+          "src": "/assets/images/projects/srd-framework-shelf-960w.avif",
+          "width": 960,
+          "height": 608,
+          "bytes": 33323,
+          "sha256": "af5f82c6e9382ea9bd8aa548a95c3711c348d918d73e969b0a6c70047c786bc8"
+        }
+      ]
+    },
+    "/assets/images/projects/srd-framework-strait.jpg": {
+      "width": 1360,
+      "height": 850,
+      "sha256": "b75345ae27e239cf452a8950bd00e8d0d518ff5906360c2a8251a6d7e921d836",
+      "webp": [
+        {
+          "src": "/assets/images/projects/srd-framework-strait-480w.webp",
+          "width": 480,
+          "height": 300,
+          "bytes": 24732,
+          "sha256": "e2ef2c20d5892caf79cc5f27edda8f57a9f31ad56758d2149d65f94ae06f3943"
+        },
+        {
+          "src": "/assets/images/projects/srd-framework-strait-960w.webp",
+          "width": 960,
+          "height": 600,
+          "bytes": 78582,
+          "sha256": "373c567a44b71ebfc672fdbc2b2a77d26486f44d657e86709bee862840d432ee"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/srd-framework-strait-480w.avif",
+          "width": 480,
+          "height": 300,
+          "bytes": 17395,
+          "sha256": "3817af0666a578f3b86ed3aaf96c903bfeb665467de08ce3fdd3a226833fd6ae"
+        },
+        {
+          "src": "/assets/images/projects/srd-framework-strait-960w.avif",
+          "width": 960,
+          "height": 600,
+          "bytes": 54240,
+          "sha256": "8c387c965bfcb2529e07d759faea2b22975ae592d3734926aede44e0d1d88553"
+        }
+      ]
+    },
     "/assets/images/projects/srd-framework-thumb.png": {
-      "width": 1920,
-      "height": 911,
-      "sha256": "25c588cb93b4ec3a1a90a900028677740f5dd83aa14d14687870d507c284ed35",
+      "width": 1344,
+      "height": 619,
+      "sha256": "c1d7f8f8e713502d8e9c90d9664335bb6e4e81e5105ba174751e8e3905bc317c",
       "webp": [
         {
           "src": "/assets/images/projects/srd-framework-thumb-480w.webp",
           "width": 480,
-          "height": 228,
-          "bytes": 5268,
-          "sha256": "7e7d4ee7dc29055033aed3e8883a72665f7e4a26e910616c432560b5010e9257"
+          "height": 221,
+          "bytes": 9394,
+          "sha256": "65908b6b2d26a51bb6b34a5986c1378209ce5d4cb678c3e39b65c2e20313a73d"
         },
         {
           "src": "/assets/images/projects/srd-framework-thumb-960w.webp",
           "width": 960,
-          "height": 456,
-          "bytes": 20348,
-          "sha256": "b62f44a35bc2228c292e953bcf52b30b1faa2a365c7c5e12d9cdf53d64c9d07b"
+          "height": 442,
+          "bytes": 25358,
+          "sha256": "cd261c903ff75195d1fe73ee5edae7ea319903d69e06c97dbbeb3a1e3695c20d"
         }
       ],
       "avif": [
         {
           "src": "/assets/images/projects/srd-framework-thumb-480w.avif",
           "width": 480,
-          "height": 228,
-          "bytes": 4094,
-          "sha256": "12abc8214d272d87100953328ba4e4231327fdfc56a07f575252341a37443e73"
+          "height": 221,
+          "bytes": 7483,
+          "sha256": "0b5efdde4c21c1f1bed7e2988714622a20348c3547c12cc47cb4e90ec84ceea8"
         },
         {
           "src": "/assets/images/projects/srd-framework-thumb-960w.avif",
           "width": 960,
-          "height": 456,
-          "bytes": 15489,
-          "sha256": "325f36f6a7a10dcc9fd41335914a6f1907cf316c205081befca7addb1d3b623d"
+          "height": 442,
+          "bytes": 19341,
+          "sha256": "eb6afcb152fdbebca699a87e89d6f975d54b7ee6ae9eee20d00ae4be9cc9a57a"
         }
       ]
     },
