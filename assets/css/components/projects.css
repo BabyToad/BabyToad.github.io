@@ -215,6 +215,11 @@
     margin-bottom: var(--space-lg);
 }
 
+.project-content img.project-screenshot {
+    border: var(--rule);
+    border-radius: var(--radius);
+}
+
 .project-body h2 {
     font-family: var(--font-display);
     font-size: 1.7rem;

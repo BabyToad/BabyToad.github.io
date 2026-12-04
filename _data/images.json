@@ -1072,38 +1072,38 @@
     },
     "/assets/images/projects/srd-framework-thumb.png": {
       "width": 1344,
-      "height": 619,
-      "sha256": "c1d7f8f8e713502d8e9c90d9664335bb6e4e81e5105ba174751e8e3905bc317c",
+      "height": 756,
+      "sha256": "2cf7f03d599aa5e806de219e0365e796603412b53b34c47b73622311cf06b3a8",
       "webp": [
         {
           "src": "/assets/images/projects/srd-framework-thumb-480w.webp",
           "width": 480,
-          "height": 221,
-          "bytes": 9394,
-          "sha256": "65908b6b2d26a51bb6b34a5986c1378209ce5d4cb678c3e39b65c2e20313a73d"
+          "height": 270,
+          "bytes": 9326,
+          "sha256": "f6f9d3fe7e5dfca7c9aaed45bc04c70c8950bc586f8bb6b6b5664fd0e1229540"
         },
         {
           "src": "/assets/images/projects/srd-framework-thumb-960w.webp",
           "width": 960,
-          "height": 442,
-          "bytes": 25358,
-          "sha256": "cd261c903ff75195d1fe73ee5edae7ea319903d69e06c97dbbeb3a1e3695c20d"
+          "height": 540,
+          "bytes": 24606,
+          "sha256": "e3c4724526071afb1becb56926d14c36ad8bc4c2fe2b3e4e00638760884dfd96"
         }
       ],
       "avif": [
         {
           "src": "/assets/images/projects/srd-framework-thumb-480w.avif",
           "width": 480,
-          "height": 221,
-          "bytes": 7483,
-          "sha256": "0b5efdde4c21c1f1bed7e2988714622a20348c3547c12cc47cb4e90ec84ceea8"
+          "height": 270,
+          "bytes": 7409,
+          "sha256": "191afb3b6d9db07f9474a8c8b28b3467dd80142f50c3516be22c18b1d286da20"
         },
         {
           "src": "/assets/images/projects/srd-framework-thumb-960w.avif",
           "width": 960,
-          "height": 442,
-          "bytes": 19341,
-          "sha256": "eb6afcb152fdbebca699a87e89d6f975d54b7ee6ae9eee20d00ae4be9cc9a57a"
+          "height": 540,
+          "bytes": 18817,
+          "sha256": "b484cf6b08cd426e3c4cf4f08040409b50766763292e179e1c8f451adec8faf5"
         }
       ]
     },
