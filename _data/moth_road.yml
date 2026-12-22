@@ -1,0 +1,8 @@
+play: /moth-road/
+windows: /assets/games/moth-road/MothRoad-Windows-50b26ee93fcd.zip
+windows_size: 44 MB
+preview: /assets/games/moth-road/moth-road-f2371265e3f1.mp4
+engine: /assets/games/moth-road/godot-25d12ed1dda4
+wasm_bytes: 37686550
+pack: /assets/games/moth-road/web-dec47b9e6760.pck
+pack_bytes: 8933876

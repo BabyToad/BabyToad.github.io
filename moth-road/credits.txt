@@ -1,0 +1,211 @@
+MOTH ROAD
+A day at Thousand Waterfall Temple
+
+With Six Springs Three Rivers and Mali
+Set in the Riverlands of Throne and Wheel
+
+Setting and direction · Jonas
+Game design and development · Jonas and Codex
+Engine and modelling · Godot 4.6 and Blender
+Painting tools · Midjourney and Gemini
+Voice of Six Springs · Aki, a synthetic voice from ElevenLabs
+
+Instruments
+Versilian Community Sample Library · CC0 1.0
+Handbell, gong, đàn tranh and balafon
+https://github.com/sgossner/VCSL
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Location studies
+The garden draws on the tea houses of Huế and lotus gathering on
+West Lake in Hanoi. The moonlit pond draws on photographs of
+Osawa Pond in Kyoto.
+
+West Lake · Tu Anh
+https://vovworld.vn/in-pictures/ho-tay-lotus-tea-scenting-quintessence-of-hanoi-1683728.vov5
+
+Osawa Pond · Daikakuji Temple
+https://www.gov-online.go.jp/eng/publicity/book/hlj/html/202209/202209_06_en.html
+
+Temple photograph references
+
+
+Bích Động Pagoda, Ninh Bình · Jakub Hałun
+https://commons.wikimedia.org/wiki/File:Bich_Dong_Pagoda%2C_Ninh_Binh%2C_Vietnam%2C_20240203_1128_5626.jpg
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+Bản Giốc, Cao Bằng · Adam Jones
+https://commons.wikimedia.org/wiki/File:Ban_Gioc_Waterfall_-_Trung_Kanh_District_-_Cao_Bang_Province_-_Vietnam_-_02_%2848119872597%29.jpg
+CC BY-SA 2.0  https://creativecommons.org/licenses/by-sa/2.0/
+
+Huyền Không, Marble Mountains, Đà Nẵng · Vyacheslav Argenberg
+https://commons.wikimedia.org/wiki/File:Lucky_temple_Huyen_Khong.jpg
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+
+Thiên Mụ Pagoda, Huế · SerChevalerie
+https://commons.wikimedia.org/wiki/File:Exit_gate_of_Thi%C3%AAn_M%E1%BB%A5_Pagoda.jpg
+CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+
+Field recordings and sound effects
+
+Freesound · CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+
+107226 · water-spout-japanese-garden-botanical-gardens.wav by keithpeter
+https://freesound.org/people/keithpeter/sounds/107226/
+
+109439 · asian frog by Selector
+https://freesound.org/people/Selector/sounds/109439/
+
+177680 · Thailand jungle night crickets from boat +wood creaks, water gurgles.flac by kyles
+https://freesound.org/people/kyles/sounds/177680/
+
+223049 · Drips.wav by ProductionNow
+https://freesound.org/people/ProductionNow/sounds/223049/
+
+240549 · Creature, Insect - Dragonfly, Caught in Net (Wing Movement).wav by jaegrover
+https://freesound.org/people/jaegrover/sounds/240549/
+
+266321 · Pour Hot Water In Cup by PhilllChabbb
+https://freesound.org/people/PhilllChabbb/sounds/266321/
+
+273370 · wood_07a_leathersandals_walk.wav by sturmankin
+https://freesound.org/people/sturmankin/sounds/273370/
+
+316593 · Water_Paddle_med_010.wav by EpicWizard
+https://freesound.org/people/EpicWizard/sounds/316593/
+
+336542 · Taking a sip by giddster
+https://freesound.org/people/giddster/sounds/336542/
+
+336613 · egg - crack 01.wav by Anthousai
+https://freesound.org/people/Anthousai/sounds/336613/
+
+336622 · egg - shell crunch - wide - dried 05.wav by Anthousai
+https://freesound.org/people/Anthousai/sounds/336622/
+
+344362 · Glass Bowl Set by amholma
+https://freesound.org/people/amholma/sounds/344362/
+
+345003 · chopsticks.wav by DJSnowgoat
+https://freesound.org/people/DJSnowgoat/sounds/345003/
+
+362777 · Walking_Wood.mp3 by taure
+https://freesound.org/people/taure/sounds/362777/
+
+365550 · Eating a sandwich.mp3 by Caitlin_100
+https://freesound.org/people/Caitlin_100/sounds/365550/
+
+369710 · Wood Knock by Mrguff
+https://freesound.org/people/Mrguff/sounds/369710/
+
+395282 · wood knocking by Sejebel
+https://freesound.org/people/Sejebel/sounds/395282/
+
+425966 · metal rings.wav by TurboDesiree
+https://freesound.org/people/TurboDesiree/sounds/425966/
+
+438846 · G54-27-Oars Rowing.wav by craigsmith
+https://freesound.org/people/craigsmith/sounds/438846/
+
+442479 · Big waterfall from stone bridge by BonnyOrbit
+https://freesound.org/people/BonnyOrbit/sounds/442479/
+
+447540 · Toads and frogs during night in Thailand by felix.blume
+https://freesound.org/people/felix.blume/sounds/447540/
+
+452104 · wood creaks deep door or ship hull close slow.flac by kyles
+https://freesound.org/people/kyles/sounds/452104/
+
+460466 · Koel-01-44k.wav by ramblinglibrarian
+https://freesound.org/people/ramblinglibrarian/sounds/460466/
+
+476338 · Oriental Magpie Robin by alexanderweidner
+https://freesound.org/people/alexanderweidner/sounds/476338/
+
+481916 · R22-35-Wood Foley - Hollow Flat Surface.wav by craigsmith
+https://freesound.org/people/craigsmith/sounds/481916/
+
+493501 · Clothes Rustling Movement 13_26 by Joao_Janz
+https://freesound.org/people/Joao_Janz/sounds/493501/
+
+495644 · mug_wood2.wav by robbeman
+https://freesound.org/people/robbeman/sounds/495644/
+
+503208 · Paddling a Kayak.wav by Danjocross
+https://freesound.org/people/Danjocross/sounds/503208/
+
+509323 · Kayaking in calm weather by AugustSandberg
+https://freesound.org/people/AugustSandberg/sounds/509323/
+
+573163 · Gentle lapping lake water waves cottage 24 96 180721.wav by TRP
+https://freesound.org/people/TRP/sounds/573163/
+
+573191 · Waves gentle med cu lake water TTP 24-96 180618.wav by TRP
+https://freesound.org/people/TRP/sounds/573191/
+
+584267 · Rain on wood by SamsterBirdies
+https://freesound.org/people/SamsterBirdies/sounds/584267/
+
+611421 · Rain On Wood Deck (Extreme Quality) by cocaine
+https://freesound.org/people/cocaine/sounds/611421/
+
+614299 · Gentle waves on a lake by TheFlyFishingFilmmaker
+https://freesound.org/people/TheFlyFishingFilmmaker/sounds/614299/
+
+614367 · Egg Shell - opened and crunched.wav by nicoproson
+https://freesound.org/people/nicoproson/sounds/614367/
+
+615308 · Ceramic Cup Hit.wav by johnnydekk
+https://freesound.org/people/johnnydekk/sounds/615308/
+
+637547 · foliage leaves rustle brush movement.flac by kyles
+https://freesound.org/people/kyles/sounds/637547/
+
+639085 · Footstep gravel sneakers by xkeril
+https://freesound.org/people/xkeril/sounds/639085/
+
+711545 · Metal, Movement, Earrings, Jingle by Vein_Adams
+https://freesound.org/people/Vein_Adams/sounds/711545/
+
+723602 · Drinking Tea From a Cup Slowly by R1nkata
+https://freesound.org/people/R1nkata/sounds/723602/
+
+734619 · Cloth - Ribbon rustle by Vrymaa
+https://freesound.org/people/Vrymaa/sounds/734619/
+
+753271 · Single Cricket Chirping, Close Perspective 01 by HECKFRICKER
+https://freesound.org/people/HECKFRICKER/sounds/753271/
+
+767220 · Rustling grass by Wigglesworth
+https://freesound.org/people/Wigglesworth/sounds/767220/
+
+770084 · Footsteps Rock - Dry floor, walk & run by Vrymaa
+https://freesound.org/people/Vrymaa/sounds/770084/
+
+802737 · Small Frog Croaks by clif_creates
+https://freesound.org/people/clif_creates/sounds/802737/
+
+806569 · Erawan Waterfall, Thailand (Feb 25, 2019) by marc.om
+https://freesound.org/people/marc.om/sounds/806569/
+
+818888 · cave dripping water by mentos987
+https://freesound.org/people/mentos987/sounds/818888/
+
+854385 · Hot Cikada Day by _Evile
+https://freesound.org/people/_Evile/sounds/854385/
+
+854386 · Jungle With Waterfall In Distance by _Evile
+https://freesound.org/people/_Evile/sounds/854386/
+
+854387 · Loud Frogs and bugs by _Evile
+https://freesound.org/people/_Evile/sounds/854387/
+
+854391 · Rain with distant birds by _Evile
+https://freesound.org/people/_Evile/sounds/854391/
+
+854392 · Rice Patty at Night by _Evile
+https://freesound.org/people/_Evile/sounds/854392/
+
+870597 · Kayak or Canoe, Paddling on Lake by CHallSmith
+https://freesound.org/people/CHallSmith/sounds/870597/

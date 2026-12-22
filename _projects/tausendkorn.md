@@ -4,8 +4,6 @@ title: Tausendkorn
 description: "Counting grain kernels from one phone photo, for thousand-kernel weight and the seed drill. Built by Team Goldpfanne at the Tausendkorn hackathon."
 date: 2026-10-28
 status: in development
-featured: true
-featured_order: 2
 thumbnail: /assets/images/projects/tausendkorn-thumb.png
 image: /assets/images/projects/tausendkorn-thumb.png
 tags: [computer-vision, agriculture, ai, hackathon]

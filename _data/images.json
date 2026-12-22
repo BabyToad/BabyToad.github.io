@@ -330,6 +330,82 @@
         }
       ]
     },
+    "/assets/images/projects/moth-road-tea.png": {
+      "width": 960,
+      "height": 720,
+      "sha256": "023d176c1445bd9ce0a80292bd5030adb25ea5949f9037a5d4349d66c5811ea6",
+      "webp": [
+        {
+          "src": "/assets/images/projects/moth-road-tea-480w.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 29112,
+          "sha256": "b2e8aaa23a8ce60dca6560ceae416ef98661eaf5599e66ad1ad7a526fb9c82e6"
+        },
+        {
+          "src": "/assets/images/projects/moth-road-tea-960w.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 81116,
+          "sha256": "3a52b8fbee03df06585509c9147612dcf18074a6fe948f284660faef61220a1a"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/moth-road-tea-480w.avif",
+          "width": 480,
+          "height": 360,
+          "bytes": 18235,
+          "sha256": "5e43fe20786d563ecb890d92d4f6ceea82810a831b05a377a7f80b560fd8d36d"
+        },
+        {
+          "src": "/assets/images/projects/moth-road-tea-960w.avif",
+          "width": 960,
+          "height": 720,
+          "bytes": 54078,
+          "sha256": "699fbde763dd5496afc1f10bdd7c56d462370c7f43e074821aa279231c5b06bf"
+        }
+      ],
+      "pillow": "13.0.0"
+    },
+    "/assets/images/projects/moth-road-thumb.png": {
+      "width": 960,
+      "height": 720,
+      "sha256": "31a761c9530502916af2b0bf3750e31475309285997c6bbba711f24c46519de5",
+      "webp": [
+        {
+          "src": "/assets/images/projects/moth-road-thumb-480w.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 25468,
+          "sha256": "0aa80734c2b6b729d6a431a8840ec79c5cb0ef27c0224476603be1bda116a5fb"
+        },
+        {
+          "src": "/assets/images/projects/moth-road-thumb-960w.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 72794,
+          "sha256": "e66a41e98685c42eb3794e1720b998d3077deb48152c76f56b9de032219ea35f"
+        }
+      ],
+      "avif": [
+        {
+          "src": "/assets/images/projects/moth-road-thumb-480w.avif",
+          "width": 480,
+          "height": 360,
+          "bytes": 16161,
+          "sha256": "bc3b7070070db33f10b12ce5467dc5f65f29d980b53735313f17c0e53a99c5b4"
+        },
+        {
+          "src": "/assets/images/projects/moth-road-thumb-960w.avif",
+          "width": 960,
+          "height": 720,
+          "bytes": 54491,
+          "sha256": "f39908aaa0b0538e18cbb41a2a2051a31941dcb79b8a401cb5f9ec43d731b9bd"
+        }
+      ],
+      "pillow": "13.0.0"
+    },
     "/assets/images/projects/obsidian-archive-logo.png": {
       "width": 512,
       "height": 512,

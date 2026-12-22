@@ -215,6 +215,36 @@
     margin-bottom: var(--space-lg);
 }
 
+.content-container.project-layout.project-game {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 48rem;
+    padding-block: var(--space-lg);
+}
+
+.project-game .project-content { grid-column: 1; }
+.project-game .project-header { margin-bottom: var(--space-md); }
+.project-game .project-metadata { gap: var(--space-sm) var(--space-md); margin-bottom: 0; }
+.project-game .project-links { margin: var(--space-md) 0; gap: var(--space-sm); }
+.project-game .project-link { min-height: 44px; }
+
+.project-footage {
+    margin: var(--space-lg) 0;
+}
+
+.project-footage video {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    image-rendering: pixelated;
+}
+
+.project-footage figcaption {
+    margin-top: var(--space-sm);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+}
+
 .project-content img.project-screenshot {
     border: var(--rule);
     border-radius: var(--radius);

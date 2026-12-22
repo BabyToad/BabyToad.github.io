@@ -25,6 +25,15 @@ virtual PCK path stay local. The iso-engine bundle's two audio-path resolvers us
 `config.audioPath`, supplied by its page, while image/scene paths stay local.
 Preserve these small integration patches if re-exporting either upstream demo.
 
+The full Moth Road game uses the unmodified Godot 4.6 single-threaded Web
+template. `_data/moth_road.yml` holds the immutable release paths and byte counts.
+The runtime JS, WASM and two audio worklets share one template prefix on R2.
+They need CORS and the correct content types, including JavaScript for both
+worklets. The browser preloads the remote pack into the local virtual filesystem
+as `MothRoad.pck`. Keep the ZIP, preview and pack on R2 as well. A new preview
+needs matching English captions in `moth-road/gameplay.vtt`. Verify the title
+screen, sound, keyboard, full screen and Quit before merging a new release.
+
 # Gallery bundle
 
 Before every local Jekyll build or serve (and again after adding/changing gallery
@@ -76,7 +85,12 @@ suffixes are reserved: the script skips those inputs and removes stale derivativ
 inside this directory. Source images must have unique stems within each folder.
 Every derivative must be at most 500,000 bytes. `--check` verifies source hashes,
 derivative hashes, dimensions, sizes, coverage and stale files without writing.
-Byte-for-byte regeneration uses the same Pillow/codec versions.
+Generation reuses each original whose settings, SHA-256, expected variant paths,
+sizes and hashes still match the manifest. A missing or changed variant rebuilds
+its whole set. The manifest's `pillow` version is the default for existing sets.
+An image records its own `pillow` version when built by another encoder version.
+Byte-for-byte regeneration uses the same Pillow/codec versions. Run `--check`
+as before to independently decode and verify all images.
 
 Use original URLs in front matter. Project cards, project thumbnails and thought
 images use `_includes/responsive-image.html` to look up the manifest. For prose
