@@ -46,7 +46,10 @@
         progress.hidden = false;
         // The engine resolves its audio worklets beside the WASM on the media host.
         // The virtual file system only ever sees a local file name for the pack.
-        await Promise.all([game.init(engine), game.preloadFile(pack, 'MothRoad.pck')]);
+        // In Godot 4.6 init() alone can stay pending after a failed WASM fetch.
+        // Observe the loader's rejection before handing the response to init().
+        const runtime = Engine.load(engine, Number(wasmBytes)).then(() => game.init(engine));
+        await Promise.all([runtime, game.preloadFile(pack, 'MothRoad.pck')]);
         status.textContent = 'Starting the game…';
         await game.start({args: ['--main-pack', 'MothRoad.pck']});
         message.hidden = true;
