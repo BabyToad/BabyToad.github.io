@@ -7,7 +7,7 @@ last_modified_at: 2026-12-22
 status: released
 featured: true
 featured_order: 2
-thumbnail: /assets/images/projects/moth-road-thumb.png
+thumbnail: /assets/images/projects/moth-road-tea.png
 image: /assets/images/projects/moth-road-thumb.png
 show_thumbnail: false
 tags: [godot, game-dev, game-design, ai]
