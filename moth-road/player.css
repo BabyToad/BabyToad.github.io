@@ -52,10 +52,11 @@
     outline-offset: 3px;
 }
 
-.player #game:fullscreen {
-    width: 100%;
-    height: 100%;
-    background: var(--bg-dip);
+/* Godot maps pointer coordinates through the canvas bounds. The bars belong
+   to the surrounding stage, outside the 4:3 input surface. */
+.player .stage:fullscreen #game {
+    width: min(100vw, 133.333333vh);
+    height: min(75vw, 100vh);
     outline: none;
 }
 

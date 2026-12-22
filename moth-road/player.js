@@ -58,20 +58,28 @@
         canvas.focus({ focusVisible: false });
     }
 
+    async function toggleFullscreen() {
+        try {
+            if (document.fullscreenElement) await document.exitFullscreen();
+            else await canvas.parentElement.requestFullscreen();
+        } catch {
+            fullscreen.hidden = true;
+        }
+        canvas.focus({ focusVisible: false });
+    }
+
     // Leave Tab to the browser so players can always reach the return link.
     canvas.addEventListener('keydown', event => {
         if (event.key === 'Tab') event.stopImmediatePropagation();
         if (event.key === 'F1') event.preventDefault();
+        if (event.key === 'F11' && document.fullscreenEnabled) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            if (!event.repeat) toggleFullscreen();
+        }
     }, true);
     canvas.addEventListener('contextmenu', event => event.preventDefault());
-    fullscreen.addEventListener('click', async () => {
-        try {
-            await canvas.requestFullscreen();
-        } catch {
-            fullscreen.hidden = true;
-        }
-        canvas.focus();
-    });
+    fullscreen.addEventListener('click', toggleFullscreen);
     play().catch(error => {
         console.error(error);
         stop('The game could not start. Check your connection or try the Windows download.');
