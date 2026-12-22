@@ -29,4 +29,4 @@ Walk with the arrow keys or the left stick. Press **E** or **Cross** to interact
 
 The Windows download is a portable 64-bit build. Extract the folder and run `MothRoad.exe`.
 
-[Game and recording credits](/moth-road/credits.txt) · [Godot and third-party notices](/moth-road/godot-notices.txt)
+[Game, artwork and recording credits](/moth-road/credits.txt) · [Godot and third-party notices](/moth-road/godot-notices.txt)

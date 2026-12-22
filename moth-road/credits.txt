@@ -10,6 +10,20 @@ Engine and modelling · Godot 4.6 and Blender
 Painting tools · Midjourney and Gemini
 Voice of Six Springs · Aki, a synthetic voice from ElevenLabs
 
+Bridge backdrop · CC BY-SA 2.0
+
+The painted background of the stone bridge adapts Adam Jones’s photograph
+“Ban Gioc Waterfall - Trung Kanh District - Cao Bang Province - Vietnam - 02”.
+https://www.flickr.com/photos/adam_jones/48119872597/
+
+The waterfall was reframed and repainted. A stone bridge and river
+replace the foreground. The photograph and the adapted backdrop are
+licensed under Creative Commons Attribution-ShareAlike 2.0 Generic.
+https://creativecommons.org/licenses/by-sa/2.0/
+
+Within Moth Road, this licence applies only to the bridge backdrop.
+The characters, animation, audio, code and other artwork are separate.
+
 Instruments
 Versilian Community Sample Library · CC0 1.0
 Handbell, gong, đàn tranh and balafon
