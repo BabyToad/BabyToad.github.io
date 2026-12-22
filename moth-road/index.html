@@ -1,0 +1,45 @@
+---
+layout: null
+permalink: /moth-road/
+sitemap: false
+---
+{% assign release = site.data.moth_road -%}
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Play Moth Road | {{ site.title | escape }}</title>
+  <link rel="canonical" href="{{ '/projects/moth-road.html' | absolute_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}?v={{ '/assets/css/styles.css' | asset_version }}">
+  <link rel="stylesheet" href="{{ '/moth-road/player.css' | relative_url }}?v={{ '/moth-road/player.css' | asset_version }}">
+  <script defer crossorigin="anonymous" src="{{ release.engine | append: '.js' | media_url }}"></script>
+  <script defer src="{{ '/moth-road/player.js' | relative_url }}?v={{ '/moth-road/player.js' | asset_version }}"></script>
+</head>
+<body>
+  <main class="player">
+    <header>
+      <a href="{{ '/projects/moth-road.html' | relative_url }}">← Moth Road</a>
+      <a href="{{ '/moth-road/credits.txt' | relative_url }}" target="_blank" rel="noopener" aria-label="Credits (opens in a new tab)">Credits</a>
+      <button id="fullscreen" type="button" hidden>Full screen</button>
+    </header>
+    <div class="stage">
+      <canvas id="game" width="960" height="720" tabindex="0" hidden
+              aria-label="Moth Road" aria-describedby="controls"
+              data-engine="{{ release.engine | media_url }}" data-wasm-bytes="{{ release.wasm_bytes }}"
+              data-pack="{{ release.pack | media_url }}" data-pack-bytes="{{ release.pack_bytes }}"></canvas>
+      <div id="message">
+        <h1>Moth Road</h1>
+        <p id="status" role="status">Use a keyboard or gamepad to play.</p>
+        <noscript><p>Browser play requires JavaScript. You can also play on Windows.</p></noscript>
+        <progress id="progress" aria-label="Loading Moth Road" hidden></progress>
+        <p><a id="retry" href="{{ release.play | relative_url }}" hidden>Try again</a>
+          <a href="{{ release.windows | media_url }}">Windows ZIP · {{ release.windows_size | escape }}</a></p>
+      </div>
+    </div>
+    <p id="controls">Arrows to walk · E to interact · F to sip · Esc to go back · F1 for the field book</p>
+  </main>
+</body>
+</html>

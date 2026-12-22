@@ -30,13 +30,50 @@ def originals():
                   and not GENERATED.search(p.name))
 
 
+def current(source, entry, outputs):
+    """Reuse only an intact set. A corrupt or missing sibling rebuilds this original."""
+    if not entry or entry.get("sha256") != digest(source):
+        return False
+    width, height = entry.get("width"), entry.get("height")
+    if not width or not height:
+        return False
+    widths = sorted({min(w, width) for w in SETTINGS["widths"]})
+    targets = set()
+    for codec in ("webp", "avif"):
+        variants = entry.get(codec, [])
+        if len(variants) != len(widths):
+            return False
+        for w, item in zip(widths, variants):
+            target = source.with_name(f"{source.stem}-{w}w.{codec}")
+            h = max(1, round(height * w / width))
+            if (item.get("src") != url(target) or item.get("width") != w or
+                    item.get("height") != h or not target.is_file() or
+                    not 0 < target.stat().st_size == item.get("bytes") <= 500_000 or
+                    digest(target) != item.get("sha256")):
+                return False
+            targets.add(target)
+    if targets & outputs or source in targets:
+        raise SystemExit(f"Conflicting image stems: {source}")
+    outputs.update(targets)
+    return True
+
+
 def generate():
     for codec in ("webp", "avif"):
         if not features.check(codec):
             raise SystemExit(f"Pillow needs {codec} support; see scripts/README.md")
+    previous = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
+    cached = previous.get("images", {}) if previous.get("settings") == SETTINGS else {}
+    default_version = previous.get("pillow", __version__) if cached else __version__
     images = {}
     outputs = set()
+    reused = 0
     for source in originals():
+        key = url(source)
+        if current(source, cached.get(key), outputs):
+            images[key] = cached[key]
+            reused += 1
+            continue
         with Image.open(source) as raw:
             if getattr(raw, "is_animated", False):
                 print(f"Skip animation (keep original): {url(source)}")
@@ -66,14 +103,18 @@ def generate():
                     entry[codec].append({"src": url(target), "width": width,
                                          "height": height, "bytes": size,
                                          "sha256": digest(target)})
-            images[url(source)] = entry
+            if __version__ != default_version:
+                entry["pillow"] = __version__
+            images[key] = entry
             print(f"Generated {url(source)}")
     # Only remove derivatives with our reserved suffix, inside assets/images.
     for old in IMAGE_ROOT.rglob("*"):
         if GENERATED.search(old.name) and old not in outputs:
             old.unlink()
-    MANIFEST.write_text(json.dumps({"settings": SETTINGS, "pillow": __version__,
-                                   "images": images}, indent=2) + "\n", encoding="utf-8")
+    result = {"settings": SETTINGS, "pillow": default_version, "images": images}
+    if result != previous:
+        MANIFEST.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print(f"Reused {reused} of {len(images)} originals")
 
 
 def check():

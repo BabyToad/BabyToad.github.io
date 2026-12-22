@@ -82,6 +82,7 @@ sass:
 exclude:
   # Offline media copies are ignored by Git and must not enter Pages builds.
   - assets/games/mondnacht.zip
+  - assets/games/moth-road/
   - assets/games/schneekugel/schneekugel-godot.wasm
   - assets/games/schneekugel/schneekugel-godot.pck
   - assets/videos/thoughts/*.mp4
